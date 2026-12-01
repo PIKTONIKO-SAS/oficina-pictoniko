@@ -54,6 +54,12 @@ Abre **una vez** en tu navegador el link que te pasó Pic (`http://100.x.x.x:477
 
 El link solo funciona con Tailscale conectado y con el computador de Pic encendido y la oficina abierta.
 
+## Dónde y cómo pedir
+
+- **Siempre en tu sesión «Oficina PICTONIKO».** Ahí Claude ya sabe la marca (`marca.md`), lo que vendemos (`cerebro/web-pictoniko.md`), los empleados y las reglas. Un chat normal de Claude no sabe nada de esto.
+- Pide como le pedirías a un equipo: «Que el Laboratorio prepare el diagnóstico de autoridad de [empresa] para el viernes». La oficina lo convierte en una ficha (qué, para quién, área, fecha, responsable) y te la confirma.
+- En la oficina 3D tu sesión camina con **tu personaje**: Juan Fernando y Paola aparecen con su nombre en su sala, no como «Jefe».
+
 ## Todos los días
 
 - **Al empezar:** «trae los últimos cambios».

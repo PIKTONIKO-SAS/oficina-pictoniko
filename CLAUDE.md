@@ -15,6 +15,21 @@ La oficina la usan varias personas, cada una desde su computador. **`CLAUDE.loca
 | **Juan Fernando** | Director de Search Authority | Todo lo del **Laboratorio**: SEO, GEO, contenido de clientes, reputación, informes de medición | `juan-fernando` |
 | **Elkin** | CEO y estrategia | Precios, contratos, decisiones de negocio (mientras no use la oficina, decide Pic y se le consulta a él por fuera) | `elkin` |
 
+### Cómo se pide un encargo (igual para todos)
+
+Todos piden en **su sesión «Oficina PICTONIKO»** (la carpeta clonada de este repositorio), nunca en un chat suelto: solo aquí están la marca, los empleados y las reglas. Si alguien escribe algo vago, conviértelo tú en esta ficha antes de empezar y confírmala en una línea:
+
+```
+Encargo: qué se necesita, en una frase
+Para: cliente / prospecto / PICTONIKO
+Área: Comercial · Estudio · Laboratorio · White label · Contenido
+Para cuándo: fecha
+Responsable del «va»: según la tabla
+Material: archivos, links o notas
+```
+
+Al empezar cada sesión: `git pull`, lee `tablero.md` y dile a la persona qué espera **su** «va» y qué le pidieron otros.
+
 Reglas de responsabilidad:
 - Cada encargo entra al tablero con **Pidió** (quién lo pidió) y **Responsable** (quién da el «va», según la tabla).
 - Si alguien pide algo del área de otro, se hace, pero el «va» final lo da el responsable del área. Avísalo y déjalo en «Esperando tu va» con su nombre.

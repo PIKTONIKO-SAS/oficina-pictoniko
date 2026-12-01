@@ -114,10 +114,13 @@ function gate(req, res) {
   return !!(c && safeEq(c, TOKEN));
 }
 const cleanUser = (u) => String(u || '').replace(/[^\p{L}\p{N} ._-]/gu, '').slice(0, 24);
+// Cada persona del equipo tiene su personaje: su sesión principal camina como él/ella, no como el Jefe
+const LEADS = { 'pic': 'manager', 'paola': 'paola', 'juan fernando': 'juan-fernando', 'elkin': 'elkin' };
+const leadOf = (user) => LEADS[user.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')] || 'manager';
 function tagUser(ev) {
   const user = cleanUser(ev.user);
   if (!user) return ev;
-  const out = { ...ev, user };
+  const out = { ...ev, user, lead: leadOf(user) };
   if (out.prompt) out.prompt = `${user} · ${out.prompt}`;
   if (out.input && typeof out.input === 'object') {
     out.input = { ...out.input };
