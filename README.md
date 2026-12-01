@@ -8,7 +8,7 @@ Oficina virtual de PICTONIKO (Brand Transformation y Search Authority) para Clau
 2. Instala Git (`winget install Git.Git`) y GitHub CLI (`winget install GitHub.cli`), y entra con `gh auth login`.
 3. Clona la oficina:
    ```
-   gh repo clone <usuario>/oficina-pictoniko
+   gh repo clone PIKTONIKO-SAS/oficina-pictoniko
    ```
 4. En Claude, pestaña **Code** → **Nueva sesión** → elige la carpeta `oficina-pictoniko` que acabas de clonar. Nómbrala **Oficina PICTONIKO**.
 5. Primer mensaje: «Lee CLAUDE.md y preséntame el equipo».
