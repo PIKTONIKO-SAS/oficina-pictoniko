@@ -1,7 +1,34 @@
-# Prospección y base de correos con Composio
+# Prospección y base de correos: Clay (y Composio como alternativa)
 
 Pedido por: Pic · Fecha: 2026-12-01 · Estado: Esperando tu «va»
 Lee: [[web-pictoniko]] · regla 7 de la oficina (datos de prospectos)
+
+## 0. Clay (la herramienta que pidió Pic) — revisado en clay.com el 2026-12-01
+
+**Qué es:** una hoja de cálculo con superpoderes para prospectar. Metes empresas o cargos, y Clay busca correos, teléfonos y datos de empresa en **150+ proveedores en cascada** (si uno no lo encuentra, prueba el siguiente) y los valida. Trae un agente de IA (Claygent) que investiga cada empresa en su web, y un enviador de correos en frío (Clay Sequencer).
+
+**Se conecta a Claude:** tiene su propio MCP oficial (buscar personas, enriquecer, mandar a CRM o al enviador; hasta 1.000 resultados por búsqueda). También está en Composio. [pendiente: confirmar si el MCP funciona en el plan gratis]
+
+**Precios (página oficial):**
+
+| Plan | Precio | Créditos de datos/mes | Acciones/mes | Filas por tabla | Lo importante |
+|---|---|---|---|---|---|
+| Free | $0 | 100 | 500 | 200 | Cascada de proveedores, Claygent, Sequencer. Usuarios ilimitados |
+| Launch | desde $185/mes | 2.500 | 15.000 | 50.000 | + teléfonos, señales (cambio de cargo), conexión con herramientas de envío |
+| Growth | desde $495/mes | 6.000 | 40.000 | — | + sincroniza con CRM, webhooks, señales de visitas web |
+| Enterprise | a medida, anual | 100.000+ | 200.000+ | ilimitadas | SSO, API, estratega dedicado |
+
+- **Créditos de datos** = comprar un dato (un correo, un teléfono). Desde $0,05 cada uno. Si no encuentra nada, no cobra. Se acumulan hasta 2x en Launch/Growth.
+- **Acciones** = el trabajo de la plataforma (menos de $0,01 cada una). No se acumulan.
+- Si usas tus propias claves (p. ej. de Apollo o Hunter) no gasta créditos de datos, solo acciones.
+- Seguridad: SOC 2 Type II, ISO 27001 e ISO 42001, GDPR y CCPA (soporta bajas y listas de «no contactar»).
+
+**Lectura para PICTONIKO**
+- Lo mejor: la cascada (más correos encontrados que con un solo proveedor), la validación incluida y que Claygent puede leer la web de cada agencia o marca y detectar disparadores (nuevo CMO, nueva línea, migración web).
+- El límite: el plan gratis (100 créditos, 200 filas) solo sirve para **una prueba chica**. Una base real pide Launch ($185/mes ≈ 740.000 COP [pendiente: tasa del día]).
+- Cuántos correos salen de 100 créditos depende del proveedor que use cada búsqueda [pendiente: medirlo en la prueba].
+
+**Recomendación:** empezar en **Clay Free** con la prueba de 40 prospectos (sección 6). Si encuentra correos válidos en más de la mitad, pasar a Launch. Si no, la ruta barata es Composio + Apollo + Hunter (secciones 1–2).
 
 ## 1. Qué es Composio (y qué no)
 
@@ -57,8 +84,7 @@ Cada app tiene su propio plan y créditos [pendiente: confirmar precios vigentes
 
 ## 6. Pasos para arrancar
 
-1. Pic crea la cuenta gratis en Composio (mejor con Google). Contraseña y códigos los pone Pic.
-2. Pic pega aquí la URL o el comando MCP que da Composio → revisión de seguridad → se conecta a Claude.
-3. Crear cuenta en Apollo (gratis) y conectarla en Composio.
-4. Prueba chica: 20 agencias de Colombia + 20 fintech/e-commerce, verificadas, en una hoja.
-5. Con eso, decidir si se paga algún plan.
+1. Pic crea la cuenta gratis en Clay (mejor con Google). Contraseña y códigos los pone Pic.
+2. Conectar el MCP de Clay a Claude, con revisión de seguridad antes.
+3. Prueba chica: 20 agencias de Colombia + 20 fintech/e-commerce, verificadas, en una tabla de Clay.
+4. Con el resultado, decidir: Clay Launch, o la ruta Composio + Apollo + Hunter.
