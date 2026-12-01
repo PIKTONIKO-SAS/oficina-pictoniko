@@ -20,6 +20,6 @@ Oficina virtual de PICTONIKO (Brand Transformation y Search Authority) para Clau
 - Anota tus encargos en `tablero.md` con tu nombre para no duplicar trabajo.
 - Nada de contraseñas ni datos privados de clientes en estos archivos. Lo confidencial va en `privado/`, que no se sube.
 
-## La vista 3D
+## La oficina 3D compartida (en vivo)
 
-La oficina 3D (plugin Agent Office personalizado) por ahora corre en cada computador por separado. La vista compartida en vivo está en preparación.
+Ver `GUIA-EQUIPO.md`: instalar Tailscale (red privada), correr `configurar-oficina.ps1` y abrir el link del equipo.

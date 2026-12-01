@@ -14,3 +14,7 @@ desktop.ini
 
 # Material confidencial de clientes: guárdalo aquí y no se sube
 privado/
+
+# Quien usa cada computador (personal)
+CLAUDE.local.md
+.claude/settings.local.json.bak

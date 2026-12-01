@@ -1,12 +1,13 @@
 # Tablero de la oficina
 
 Estados: **En cola → En curso → Esperando tu «va» → Hecho**. El jefe de oficina lo mantiene al día.
+Cada fila lleva **Pidió** (quién lo encargó) y **Responsable del «va»** (Pic: comercial y contenido propio · Paola: Estudio · Juan Fernando: Laboratorio). Ver `CLAUDE.md`.
 
 ## Esperando tu «va»
 
-| Fecha | Encargo | Empleado | Entregable |
-|---|---|---|---|
-| 2026-12-01 | Plan de prospección y base de correos con Clay / Composio (pedido por Pic) | Jefe + comercial-inteligencia | `entregables/2026-12-01-prospeccion-email.md` |
+| Fecha | Encargo | Pidió | Responsable del «va» | Empleado | Entregable |
+|---|---|---|---|---|---|
+| 2026-12-01 | Plan de prospección y base de correos con Clay / Composio | Pic | Pic | Jefe + comercial-inteligencia | `entregables/2026-12-01-prospeccion-email.md` |
 
 ## En curso
 
