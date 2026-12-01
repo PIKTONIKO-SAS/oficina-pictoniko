@@ -13,6 +13,8 @@ Para Paola y Juan Fernando (y quien se sume). Se hace **una sola vez** por compu
 
 Cualquiera puede pedirle cualquier cosa a la oficina. Lo que sale hacia fuera necesita el «va» del responsable del área.
 
+> **¿Tienes Mac?** Sigue la sección «Si tu computador es Mac» al final. Lo de abajo es para Windows.
+
 ## Paso 1 · Programas (una vez)
 
 1. **App de Claude** para escritorio: entra con tu cuenta.
@@ -21,8 +23,9 @@ Cualquiera puede pedirle cualquier cosa a la oficina. Lo que sale hacia fuera ne
    winget install --id Git.Git -e
    winget install --id GitHub.cli -e
    winget install --id Tailscale.Tailscale -e
+   winget install --id OpenJS.NodeJS.LTS -e
    ```
-   Cierra PowerShell y ábrelo de nuevo.
+   Cierra PowerShell y ábrelo de nuevo. (Node mueve a tus empleados en la oficina 3D; sin él no apareces.)
 3. **GitHub:** `gh auth login --web --git-protocol https` → abre https://github.com/login/device, pega el código, «Authorize».
    - Juan Fernando: primero **acepta la invitación** al repositorio en el correo de GitHub o en https://github.com/PIKTONIKO-SAS/oficina-pictoniko/invitations
    - Paola: entra con la cuenta **PIKTONIKO-SAS**.
@@ -67,3 +70,33 @@ El link solo funciona con Tailscale conectado y con el computador de Pic encendi
 - Pide con tu nombre y revisa en el tablero lo que espera **tu** «va».
 - Corrige sin miedo: «así no, siempre hazlo así». La oficina lo aprende.
 - Tu perfil: «entrevístame para llenar perfiles/<tu-nombre>.md».
+
+## Si tu computador es Mac
+
+En Mac no hay PowerShell: se usa la **Terminal** (Cmd + Espacio → escribe «Terminal» → Enter). Pega cada línea y pulsa Enter.
+
+1. **Homebrew** (el instalador de programas de Mac; pide la contraseña del Mac, al escribirla no se ve nada, es normal):
+   ```
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+   Al terminar, copia y pega las 2 o 3 líneas que te muestra en «Next steps» (empiezan por `echo` y `eval`). Luego cierra la Terminal y ábrela de nuevo.
+2. **Programas:**
+   ```
+   brew install git gh node
+   ```
+3. **Tailscale:** instálalo desde la **App Store** del Mac (busca «Tailscale»), ábrelo y entra con tu cuenta de GitHub. Acepta el link para compartir que te mande Pic.
+4. **GitHub:** acepta la invitación al repositorio (correo de GitHub) y luego:
+   ```
+   gh auth login --web --git-protocol https
+   ```
+   Pega el código en https://github.com/login/device y pulsa «Authorize».
+5. **Traer la oficina** (queda en Documentos/oficina-pictoniko):
+   ```
+   cd ~/Documents && gh repo clone PIKTONIKO-SAS/oficina-pictoniko
+   ```
+6. **Configurar:** elige tu número y **2 · CONECTADO**; pega la IP y la clave que te pasó Pic por WhatsApp.
+   ```
+   cd ~/Documents/oficina-pictoniko && bash configurar-oficina.sh
+   ```
+7. **Sesión:** app de Claude → **Code** → **Nueva sesión** → **Esta computadora** (no «repositorio») → elige la carpeta `Documentos/oficina-pictoniko` → nómbrala **Oficina PICTONIKO**.
+8. **Ver la oficina:** abre una vez en Safari o Chrome el link que te mostró el configurador.
