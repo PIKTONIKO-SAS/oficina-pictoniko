@@ -1,0 +1,22 @@
+{
+  "team": [
+    { "id": "elkin", "name": "Elkin · CEO" },
+    { "id": "juan-fernando", "name": "Juan Fernando · Search Authority" },
+    { "id": "paola", "name": "Paola · Dirección creativa" },
+    { "id": "comercial-inteligencia", "name": "Inteligencia comercial" },
+    { "id": "comercial-propuestas", "name": "Propuestas" },
+    { "id": "comercial-seguimiento", "name": "Seguimiento" },
+    { "id": "estudio-estratega", "name": "Estratega de marca" },
+    { "id": "estudio-diseno", "name": "Diseño" },
+    { "id": "lab-seo", "name": "Consultor de autoridad" },
+    { "id": "lab-geo", "name": "GEO" },
+    { "id": "lab-contenido", "name": "Contenido y reputación" },
+    { "id": "lab-medicion", "name": "Medición" },
+    { "id": "whitelabel-cuenta", "name": "White label" },
+    { "id": "investigador", "name": "Investigador" },
+    { "id": "redactor", "name": "Redactor" },
+    { "id": "revisor", "name": "Revisor" },
+    { "id": "community", "name": "Community" },
+    { "id": "entrega-coordinador", "name": "Líder de cuenta" }
+  ]
+}

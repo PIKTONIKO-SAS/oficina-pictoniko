@@ -1,0 +1,16 @@
+# Configuración propia de cada computador (rutas, plugin 3D)
+.claude/settings.local.json
+
+# Nunca subir credenciales ni archivos de entorno
+.env
+.env.*
+*.key
+*.pem
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Material confidencial de clientes: guárdalo aquí y no se sube
+privado/
