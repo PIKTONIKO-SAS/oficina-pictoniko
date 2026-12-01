@@ -82,6 +82,25 @@ Cada app tiene su propio plan y créditos [pendiente: confirmar precios vigentes
 - Enviar en frío desde un **dominio secundario** (p. ej. pictoniko.co o similar) calentado, no desde pictoniko.com, para no quemar el correo principal.
 - Volumen bajo y personalizado (decenas al día, no miles). No sacar datos de LinkedIn con scraping: va contra sus normas.
 
+## Resultado de la prueba en Clay (2026-12-01)
+
+Cuenta: «Pictoniko's Workspace», plan Free con 1.000 créditos de bienvenida. Gasto de la prueba: **80 créditos**.
+
+| Segmento | Filtro en Clay | Personas encontradas | Con correo | Útiles para PICTONIKO |
+|---|---|---|---|---|
+| Agencias Colombia (publicidad + marketing, 11–200 empleados) | Fundador, dueño, socio, C-suite, director | 50 (de 73) | 35 de 37 procesadas (13 quedaron trabadas) | **16** decisores en 9 agencias |
+| Fintech y banca Colombia (51–500 empleados) | CMO, director/gerente de mercadeo, head of marketing, marca | 17 | 11 (+1 por confirmar) | **11** en 7 empresas (+1 fintech que salió con las agencias) |
+
+Lo que salió mal y cómo se corrige:
+- **Globant** se coló en las agencias (una de ellas es «división de Globant»): unos 20 de los 50 eran de Globant. Hay que quitar esa empresa antes de buscar personas.
+- Algunas «agencias» no lo eran (bolsas de empleo, fintech). Hay que revisar la lista de empresas antes de gastar créditos.
+- El filtro de industria «Online and Mail Order Retail» casi no trajo e-commerce. Para e-commerce hay que buscar por descripción («tienda online», «e-commerce») o por lista de marcas.
+- 13 filas se quedaron en «esperando otra columna». Hay que relanzarlas.
+
+La base con nombres y correos está en `privado/prospectos/2026-12-01-prueba-clay.csv` (no se sube a GitHub).
+
+**Lectura:** Clay encuentra correo de trabajo en casi todas las filas que procesa. El cuello de botella no son los correos: es **elegir bien las empresas**. Con 1.000 créditos de bienvenida alcanza para unas 700–800 personas más antes de decidir si se paga Launch. [pendiente: confirmar cuánto duran los créditos de bienvenida]
+
 ## 6. Pasos para arrancar
 
 1. Pic crea la cuenta gratis en Clay (mejor con Google). Contraseña y códigos los pone Pic.
