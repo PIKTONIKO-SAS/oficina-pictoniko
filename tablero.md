@@ -6,6 +6,7 @@ Estados: **En cola → En curso → Esperando tu «va» → Hecho**. El jefe de 
 
 | Fecha | Encargo | Empleado | Entregable |
 |---|---|---|---|
+| 2026-12-01 | Plan de prospección y base de correos con Composio (pedido por Pic) | Jefe + comercial-inteligencia | `entregables/2026-12-01-prospeccion-email.md` |
 
 ## En curso
 
