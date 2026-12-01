@@ -99,7 +99,9 @@ La central de contenido vive en `F:\CLAUDE\contenido-pictoniko` (su `CLAUDE.md` 
 
 ## Trabajo compartido (GitHub)
 
-Esta carpeta es un repositorio git privado que usan varias personas (Pic, Paola, Juan Fernando).
+Esta carpeta es un repositorio git **PÚBLICO** (desde el 2026-12-01; cualquiera en internet puede leerlo) que usan varias personas (Pic, Paola, Juan Fernando).
+- **Todo lo de clientes y prospectos va en `privado/`** (ignorado por git): fichas de clientes, propuestas, precios, informes, listas de prospectos, contratos. En `cerebro/clientes`, `propuestas`, `informes` y `entregables` solo se sube lo que PICTONIKO publicaría en su web. Si dudas, va a `privado/` y preguntas.
+- Antes de cada `git push`, revisa que el cambio no lleve nombres de clientes, cifras, correos ni teléfonos.
 - Al empezar la sesión, haz `git pull` para traer lo último.
 - Al terminar un encargo, haz commit con un mensaje claro en español y `git push`. Si hay conflicto, explícalo a la persona en lenguaje sencillo antes de resolverlo.
 - En el tablero, cada encargo lleva el nombre de quien lo pidió.
