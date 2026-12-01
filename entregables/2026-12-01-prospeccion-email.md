@@ -101,6 +101,32 @@ La base con nombres y correos está en `privado/prospectos/2026-12-01-prueba-cla
 
 **Lectura:** Clay encuentra correo de trabajo en casi todas las filas que procesa. El cuello de botella no son los correos: es **elegir bien las empresas**. Con 1.000 créditos de bienvenida alcanza para unas 700–800 personas más antes de decidir si se paga Launch. [pendiente: confirmar cuánto duran los créditos de bienvenida]
 
+## Ampliación a 7 países (2026-12-01)
+
+Países: Colombia, Chile, México, Ecuador, Guatemala, Costa Rica y España. Filtros nuevos: Globant excluido; agencias solo si su descripción dice «agencia» o «agency»; e-commerce por descripción («ecommerce», «e-commerce», «tienda online») + industria retail.
+
+**Base unida: 167 contactos con correo de trabajo** (227 filas leídas → 172 con correo → 167 tras quitar ruido y duplicados).
+
+| Segmento | Contactos |
+|---|---|
+| Agencias (white label) · Colombia | 16 |
+| Agencias (white label) · LATAM (Chile, México, Ecuador, Guatemala) | 36 |
+| Agencias (white label) · España | 33 |
+| Marcas fintech / banca | 44 |
+| Marcas e-commerce / retail | 38 |
+
+Por país: España 69 · Chile 33 · México 32 · Colombia 28 · Ecuador 5. Guatemala y Costa Rica casi sin datos en Clay.
+
+**Dónde está:**
+- Base completa (CSV y Excel) y los 4 originales de Clay: `E:\PCTNK\BASES DE DATOS` (disco Toshiba).
+- Copia en `privado/prospectos/2026-12-01-base-prospectos-pictoniko.csv` (no se sube a GitHub).
+- Scripts para repetir la unión y el Excel: `herramientas/bases-de-datos/`.
+
+**Límites aprendidos:**
+- El plan gratis solo deja usar **50 filas por tabla**. Hay que trabajar en tablas de máximo 50 (en Colombia quedaron 52 decisores bloqueados).
+- A veces «Run 50 rows» solo procesa las primeras 10: hay que revisar el % de cada tabla y relanzar.
+- Créditos: quedan unos 680 de los 1.000 de bienvenida [pendiente: confirmar saldo exacto en Clay].
+
 ## 6. Pasos para arrancar
 
 1. Pic crea la cuenta gratis en Clay (mejor con Google). Contraseña y códigos los pone Pic.
