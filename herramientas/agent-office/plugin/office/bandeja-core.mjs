@@ -1,0 +1,324 @@
+// PICTONIKO: lógica de la «bandeja» de la oficina 3D (va, solicitudes, avisos, claves personales).
+// Sin dependencias. Todo el estado vive en la carpeta de datos (nunca en git).
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { PERSONAS, detectarResponsables } from './pendientes.mjs';
+
+export { PERSONAS };
+export const AREAS = ['Comercial', 'Contenido propio', 'Estudio', 'White label', 'Laboratorio', 'Negocio'];
+export const RESP_AREA = {
+  'Comercial': ['Pic'], 'Contenido propio': ['Pic'], 'Estudio': ['Paola'],
+  'White label': ['Paola', 'Pic'], 'Laboratorio': ['Juan Fernando'], 'Negocio': ['Elkin', 'Pic'],
+};
+export const BANDEJA_CLI = 'node herramientas/agent-office/plugin/office/bandeja.mjs';
+
+const MAX_AVISOS = 300;
+const DIAS_SESION = 60;
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+export const nid = () => crypto.randomBytes(5).toString('hex');
+const sinTildes = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
+const una = (s, n = 300) => { const t = String(s ?? '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
+
+// "paola", "Juan  Fernando" -> nombre canónico o null
+export const personaDe = (n) => PERSONAS.find((p) => sinTildes(p) === sinTildes(n)) || null;
+// «Pidió» del tablero -> personas (Nicolás = Pic)
+export const pidioDe = (t) => unicos([...detectarResponsables(t), ...(/(^|[^a-z])nicolas([^a-z]|$)/.test(sinTildes(t)) ? ['Pic'] : [])]);
+const unicos = (a) => [...new Set(a)];
+const conPic = (a) => unicos([...a, 'Pic']);
+
+// ---------- Carpeta de datos ----------
+export function dataDir(project) {
+  return process.env.AGENT_OFFICE_DATA || path.join(project || process.cwd(), 'privado', 'oficina-3d');
+}
+export function leerJson(file, def) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return def; }
+}
+export function escribirJson(file, data) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const tmp = `${file}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
+  fs.renameSync(tmp, file);
+}
+
+// ---------- Claves personales ----------
+const ALFABETO = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // sin 0 O 1 I L
+export function generarClave() {
+  let s = '';
+  for (let i = 0; i < 16; i++) s += ALFABETO[crypto.randomInt(ALFABETO.length)];
+  return s.match(/.{4}/g).join('-');
+}
+const normClave = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+export function hashClave(clave) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  return { salt, hash: crypto.scryptSync(normClave(clave), salt, 32).toString('hex') };
+}
+export function verificarClave(clave, reg) {
+  if (!reg || !reg.salt || !reg.hash) return false;
+  const h = crypto.scryptSync(normClave(clave), reg.salt, 32);
+  const esp = Buffer.from(reg.hash, 'hex');
+  return esp.length === h.length && crypto.timingSafeEqual(h, esp);
+}
+
+// ---------- Permisos ----------
+export const puedeAprobar = (persona, item) => !!persona && (persona === 'Pic' || (item.responsables || []).includes(persona));
+export function mensajePermiso(item) {
+  const r = (item.responsables || []).filter((p) => p !== 'Pic');
+  return r.length ? `Solo pueden dar el va: ${r.join(', ')} o Pic` : 'Solo puede dar el va: Pic';
+}
+
+// ---------- Validación de ruta de /archivo ----------
+export const CARPETAS_ARCHIVO = ['entregables', 'propuestas', 'informes'];
+export function validarRuta(p) {
+  if (typeof p !== 'string' || !p || p.length > 300) return null;
+  if (/[\\:%\0-\x1f]/.test(p)) return null;
+  if (p.startsWith('/') || p.endsWith('/')) return null;
+  const segs = p.split('/');
+  if (segs.some((s) => s === '' || s === '.' || s === '..')) return null;
+  if (path.posix.normalize(p) !== p) return null;
+  if (!CARPETAS_ARCHIVO.includes(segs[0]) || segs.length < 2) return null;
+  return p;
+}
+const IMG = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
+export function tipoArchivo(ruta) {
+  const ext = path.posix.extname(ruta).slice(1).toLowerCase();
+  if (ext === 'pdf') return { tipo: 'application/pdf', pdf: true };
+  if (IMG[ext]) return { tipo: IMG[ext], pdf: false };
+  return { tipo: 'text/plain; charset=utf-8', pdf: false };
+}
+
+// ---------- Solicitudes ----------
+export function validarSolicitud(b) {
+  if (!b || typeof b !== 'object') return { error: 'Cuerpo inválido' };
+  const encargo = typeof b.encargo === 'string' ? b.encargo.trim() : '';
+  if (encargo.length < 5 || encargo.length > 500) return { error: 'El encargo debe tener entre 5 y 500 caracteres' };
+  if (!AREAS.includes(b.area)) return { error: `Área inválida. Opciones: ${AREAS.join(', ')}` };
+  const opt = (v, max, nombre) => {
+    if (v == null || v === '') return '';
+    if (typeof v !== 'string' || v.trim().length > max) throw new Error(`${nombre} demasiado largo (máx ${max})`);
+    return v.trim();
+  };
+  try {
+    return { ok: { encargo, area: b.area, paraCuando: opt(b.paraCuando, 40, 'paraCuando'), material: opt(b.material, 2000, 'material') } };
+  } catch (e) { return { error: e.message }; }
+}
+
+export function fechaCorta(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return String(iso);
+  const f = new Intl.DateTimeFormat('es', { timeZone: 'America/Bogota', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d);
+  const g = (t) => f.find((x) => x.type === t)?.value;
+  return `${g('day')} ${MESES[Number(g('month')) - 1]} ${g('hour')}:${g('minute')}`;
+}
+
+// ---------- Almacén ----------
+export class Bandeja {
+  constructor(dir, { onAviso = () => {}, onCambio = () => {} } = {}) {
+    this.dir = dir;
+    this.onAviso = onAviso;
+    this.onCambio = onCambio;
+    this.fClaves = path.join(dir, 'claves.json');
+    this.fSesiones = path.join(dir, 'sesiones.json');
+    this.fBandeja = path.join(dir, 'bandeja.json');
+    const b = leerJson(this.fBandeja, {});
+    this.b = {
+      aprobaciones: b.aprobaciones || [], solicitudes: b.solicitudes || [], avisos: b.avisos || [],
+      vistos: b.vistos || {}, conocidos: b.conocidos || [], sembrado: !!b.sembrado,
+    };
+    this.sesiones = leerJson(this.fSesiones, {});
+    this.podarSesiones(true);
+    this.fallos = new Map(); // ip|persona -> [timestamps]
+    this.recientes = new Map(); // user|texto -> ms (pedido-chat)
+  }
+
+  guardar() { escribirJson(this.fBandeja, this.b); }
+  claves() { return leerJson(this.fClaves, {}); }
+
+  // --- sesiones personales ---
+  podarSesiones(forzar = false) {
+    const lim = Date.now() - DIAS_SESION * 86_400_000;
+    let cambio = false;
+    for (const [t, s] of Object.entries(this.sesiones)) {
+      if (!s || !(Date.parse(s.creada) > lim)) { delete this.sesiones[t]; cambio = true; }
+    }
+    if (cambio || forzar) { try { escribirJson(this.fSesiones, this.sesiones); } catch {} }
+  }
+  // Devuelve {persona, token} o {error, status}
+  login(persona, clave, ip) {
+    const p = personaDe(persona);
+    const k = `${ip}|${p || sinTildes(persona)}`;
+    const ahora = Date.now();
+    const f = (this.fallos.get(k) || []).filter((t) => ahora - t < 600_000);
+    if (f.length >= 5) { this.fallos.set(k, f); return { status: 429, error: 'Demasiados intentos. Espera 10 minutos.' }; }
+    const reg = p ? this.claves()[p] : null;
+    const ok = typeof clave === 'string' && clave.length <= 100 && verificarClave(clave, reg || { salt: 'x', hash: '00' });
+    if (!p || !reg || !ok) { f.push(ahora); this.fallos.set(k, f); return { status: 401, error: 'Clave incorrecta' }; }
+    this.fallos.delete(k);
+    this.podarSesiones();
+    const token = crypto.randomBytes(32).toString('hex');
+    this.sesiones[token] = { persona: p, creada: new Date().toISOString() };
+    escribirJson(this.fSesiones, this.sesiones);
+    return { persona: p, token };
+  }
+  personaDeSesion(token) {
+    const s = token && this.sesiones[token];
+    if (!s) return null;
+    if (!(Date.parse(s.creada) > Date.now() - DIAS_SESION * 86_400_000)) { this.podarSesiones(); return null; }
+    return s.persona;
+  }
+  cerrarSesion(token) {
+    if (token && this.sesiones[token]) { delete this.sesiones[token]; escribirJson(this.fSesiones, this.sesiones); }
+  }
+
+  // --- avisos ---
+  avisar(tipo, texto, por, para, ref) {
+    const a = { id: nid(), tipo, texto, por, para: unicos(para), en: new Date().toISOString() };
+    if (ref) a.ref = ref;
+    this.b.avisos.push(a);
+    if (this.b.avisos.length > MAX_AVISOS) this.b.avisos.splice(0, this.b.avisos.length - MAX_AVISOS);
+    this.guardar();
+    this.onAviso(a);
+    return a;
+  }
+  paraPersona(a, persona) { return a.para.includes(persona) || (persona === 'Pic' && a.por !== 'Pic'); }
+  listaAvisos(persona) {
+    const items = this.b.avisos.slice(-100).reverse();
+    let noLeidos = 0;
+    if (persona) {
+      const v = this.b.vistos[persona];
+      const idx = v ? this.b.avisos.findIndex((a) => a.id === v) : -1;
+      noLeidos = this.b.avisos.slice(idx + 1).filter((a) => this.paraPersona(a, persona)).length;
+    }
+    return { items, noLeidos };
+  }
+  marcarLeidos(persona) {
+    const last = this.b.avisos[this.b.avisos.length - 1];
+    this.b.vistos[persona] = last ? last.id : null;
+    this.guardar();
+    this.onCambio();
+  }
+
+  // --- pendientes enriquecidos ---
+  aprobacionesDe(id) { return this.b.aprobaciones.filter((a) => a.itemId === id); }
+  enriquecer(item, persona) {
+    const ap = this.aprobacionesDe(item.id).map((a) => ({ por: a.por, decision: a.decision, comentario: a.comentario || '', en: a.en }));
+    return {
+      ...item, aprobaciones: ap, estado: ap.length ? ap[ap.length - 1].decision : 'pendiente',
+      puedoAprobar: puedeAprobar(persona, item),
+    };
+  }
+  registrarVa(persona, item, decision, comentario) {
+    const reg = {
+      id: nid(), itemId: item.id, encargo: item.encargo, decision, comentario: comentario || '', por: persona,
+      en: new Date().toISOString(), aplicada: false,
+      responsables: item.responsables || [], pidio: pidioDe(item.pidio),
+    };
+    this.b.aprobaciones.push(reg);
+    if (this.b.aprobaciones.length > 2000) this.b.aprobaciones.splice(0, this.b.aprobaciones.length - 2000);
+    const resumen = una(item.encargo, 120);
+    const texto = decision === 'va' ? `${persona} dio el va a «${resumen}»` : `${persona} pidió cambios en «${resumen}»`;
+    const para = conPic([...reg.pidio, ...reg.responsables]).filter((p) => p !== persona);
+    this.avisar(decision, texto, persona, para, { itemId: item.id, aprobacionId: reg.id });
+    this.onCambio();
+    return reg;
+  }
+
+  // --- solicitudes ---
+  registrarSolicitud(persona, v) {
+    const responsables = RESP_AREA[v.area];
+    const sol = { id: nid(), ...v, responsables, por: persona, en: new Date().toISOString(), estado: 'nueva' };
+    this.b.solicitudes.push(sol);
+    if (this.b.solicitudes.length > 1000) this.b.solicitudes.splice(0, this.b.solicitudes.length - 1000);
+    this.avisar('solicitud', `${persona} pidió (${sol.area}): «${una(sol.encargo, 120)}»`, persona, conPic(responsables), { solicitudId: sol.id });
+    this.onCambio();
+    return sol;
+  }
+  listaSolicitudes() { return this.b.solicitudes.slice(-100).reverse(); }
+
+  // --- detectar nuevos pendientes (el primer pase solo siembra) ---
+  detectarNuevos(items) {
+    const ids = items.map((i) => i.id);
+    if (!this.b.sembrado) {
+      this.b.sembrado = true;
+      this.b.conocidos = unicos([...this.b.conocidos, ...ids]);
+      this.guardar();
+      return 0;
+    }
+    const nuevos = items.filter((i) => !this.b.conocidos.includes(i.id));
+    if (!nuevos.length) return 0;
+    this.b.conocidos = [...this.b.conocidos, ...nuevos.map((i) => i.id)].slice(-2000);
+    for (const it of nuevos) {
+      this.avisar('nuevo-pendiente', `Nuevo en «Esperando tu va»: «${una(it.encargo, 120)}»`, 'Oficina', conPic(it.responsables || []), { itemId: it.id });
+    }
+    this.guardar();
+    this.onCambio();
+    return nuevos.length;
+  }
+
+  // --- «le pidió a la oficina» (eventos UserPromptSubmit de otras personas) ---
+  pedidoChat(user, prompt) {
+    const p = personaDe(user) || una(user, 24);
+    if (!p || p === 'Pic') return null;
+    const t = una(prompt, 160);
+    if (!t || /^<(task-notification|agent-message)\b/.test(t)) return null;
+    const texto = `${p} le pidió a la oficina: ${t}`;
+    const k = `${p}|${texto}`;
+    const ahora = Date.now();
+    for (const [kk, ms] of this.recientes) if (ahora - ms > 120_000) this.recientes.delete(kk);
+    if (this.recientes.has(k)) return null;
+    this.recientes.set(k, ahora);
+    return this.avisar('pedido-chat', texto, p, ['Pic']);
+  }
+
+  // --- para las sesiones de Claude ---
+  textoSesion(user, desde) {
+    const persona = personaDe(user);
+    if (!persona) return '';
+    const lineas = [];
+    const es = (arr, p) => persona === 'Pic' || (arr || []).includes(persona);
+    for (const a of this.b.aprobaciones) {
+      if (a.aplicada || !(es(a.responsables) || (a.pidio || []).includes(persona))) continue;
+      const enc = una(a.encargo, 160);
+      if (a.decision === 'va') {
+        lineas.push(`VA dado por ${a.por} (${fechaCorta(a.en)}) a «${enc}» [ap:${a.id}]. Haz lo que esperaba este va, mueve la fila del tablero a Hecho (o al siguiente paso), sube los cambios y marca: ${BANDEJA_CLI} aplicada ${a.id}`);
+      } else {
+        lineas.push(`${a.por} pidió CAMBIOS en «${enc}» (${fechaCorta(a.en)}): «${una(a.comentario, 400)}» [ap:${a.id}] Rehaz el entregable, vuelve a ponerlo en Esperando tu va y marca: ${BANDEJA_CLI} aplicada ${a.id}`);
+      }
+    }
+    for (const s of this.b.solicitudes) {
+      if (s.estado !== 'nueva' || !es(s.responsables)) continue;
+      lineas.push(`Solicitud nueva desde la oficina 3D de ${s.por}: «${una(s.encargo, 300)}» (área ${s.area}, para cuándo: ${una(s.paraCuando, 40) || 'sin fecha'}, material: ${una(s.material, 300) || 'ninguno'}) [sol:${s.id}]. Conviértela en ficha en tablero.md (Pidió = ${s.por}) y marca: ${BANDEJA_CLI} tomada ${s.id}`);
+    }
+    const d = desde ? Date.parse(desde) : NaN;
+    if (!isNaN(d)) {
+      // va/cambios/solicitud ya salen arriba con su comando; aquí solo el resto
+      const av = this.b.avisos.filter((a) => !['va', 'cambios', 'solicitud'].includes(a.tipo) && Date.parse(a.en) > d && this.paraPersona(a, persona)).slice(-10);
+      for (const a of av) lineas.push(`Aviso: ${una(a.texto, 200)}`);
+    }
+    if (!lineas.length) return '';
+    const cab = `[Oficina 3D] Novedades para ${persona}:`;
+    let out = cab;
+    for (const l of lineas) {
+      if (out.length + l.length + 1 > 4000) break;
+      out += `\n${l}`;
+    }
+    return out;
+  }
+  marcar(tipo, id, user) {
+    const quien = personaDe(user) || una(user, 24) || 'sesión';
+    const ahora = new Date().toISOString();
+    if (tipo === 'aplicada') {
+      const a = this.b.aprobaciones.find((x) => x.id === id);
+      if (!a) return false;
+      a.aplicada = true; a.aplicadaPor = quien; a.aplicadaEn = ahora;
+    } else if (tipo === 'tomada') {
+      const s = this.b.solicitudes.find((x) => x.id === id);
+      if (!s) return false;
+      s.estado = 'tomada'; s.tomadaPor = quien; s.tomadaEn = ahora;
+    } else return false;
+    this.guardar();
+    this.onCambio();
+    return true;
+  }
+}

@@ -16,7 +16,7 @@ import { PORTS, probe, writeState, clearState } from './net.mjs';
 import { startDocker } from './watch-docker.mjs';
 import { startFiles } from './watch-files.mjs';
 import { computeTeam, signature } from './team.mjs';
-import { getPendientes } from './pendientes.mjs';
+import { crearApi } from './oficina-api.mjs';
 
 const project = process.env.AGENT_OFFICE_PROJECT || process.cwd();
 const config = loadConfig(project); // o'zgarganda joyida yangilanadi
@@ -131,6 +131,8 @@ function tagUser(ev) {
   return out;
 }
 
+const api = crearApi({ project, broadcast });
+
 function handler(req, res) {
   const g = gate(req, res);
   if (g === 'done') return;
@@ -147,7 +149,7 @@ function handler(req, res) {
     req.on('end', () => {
       try {
         const parsed = JSON.parse(body);
-        for (const ev of Array.isArray(parsed) ? parsed : [parsed]) if (ev && ev.hook) broadcast(tagUser(ev));
+        for (const ev of Array.isArray(parsed) ? parsed : [parsed]) if (ev && ev.hook) { api.onEvent(ev); broadcast(tagUser(ev)); }
         if (process.env.AGENT_OFFICE_DEBUG) console.log(body);
       } catch {}
       res.writeHead(204, CORS).end();
@@ -172,13 +174,8 @@ function handler(req, res) {
     return;
   }
 
-  // PICTONIKO: encargos que esperan el «va» (solo lectura, desde tablero.md)
-  if (req.method === 'GET' && new URL(req.url, 'http://x').pathname === '/pendientes') {
-    getPendientes(project)
-      .then((d) => res.writeHead(200, { ...CORS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }).end(JSON.stringify(d)))
-      .catch(() => res.writeHead(500, { ...CORS, 'content-type': 'application/json' }).end(JSON.stringify({ error: 'no se pudo leer tablero.md' })));
-    return;
-  }
+  // PICTONIKO: va, solicitudes, avisos, entregables y bandeja de las sesiones (oficina-api.mjs)
+  if (api.handle(req, res)) return;
 
   if (req.url === '/health') {
     res.writeHead(200, { ...CORS, 'content-type': 'application/json' }).end(JSON.stringify({
@@ -265,6 +262,7 @@ console.log(`Agent Office: ${listening.urls[0]}  (also ${listening.urls.slice(1)
 }
 
 setInterval(() => { for (const c of clients) c.write(': ping\n\n'); }, 15_000);
+api.arrancar(); // PICTONIKO: revisa el tablero cada 60 s para avisar de nuevos pendientes
 
 // .agent-office.json yoki .claude/agents o'zgarsa — jamoani qayta o'qib, ofisga yuboramiz (bino o'sadi)
 let sig = signature(project);

@@ -3,10 +3,14 @@
 // Nunca hace pull ni checkout: solo `git fetch` de la rama y `git show`.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 
 export const PERSONAS = ['Pic', 'Paola', 'Juan Fernando', 'Elkin'];
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// ID estable de un encargo del tablero: fecha + encargo (sin tildes, minúsculas, espacios colapsados).
+const normId = (s) => norm(s).replace(/\s+/g, ' ').trim();
+export const itemId = (fecha, encargo) => crypto.createHash('sha1').update(`${normId(fecha)}|${normId(encargo)}`).digest('hex').slice(0, 10);
 const clean = (s) => String(s || '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
 
 export function detectarResponsables(celda) {
@@ -48,8 +52,8 @@ export function parsePendientes(md) {
   return items;
 }
 
-const run = (args, timeout) => new Promise((resolve, reject) => {
-  execFile('git', args, { timeout, windowsHide: true, maxBuffer: 2_000_000 }, (e, out) => (e ? reject(e) : resolve(out)));
+export const run = (args, timeout, opts = {}) => new Promise((resolve, reject) => {
+  execFile('git', args, { timeout, windowsHide: true, maxBuffer: 2_000_000, ...opts }, (e, out) => (e ? reject(e) : resolve(out)));
 });
 
 const TTL = 60_000;
@@ -57,11 +61,18 @@ let cache = null; // { t, data }
 let lastFetch = 0;
 let pending = null;
 
-async function leer(project) {
+// git fetch de origin/main como mucho una vez por minuto (lo comparten pendientes y entregables)
+let fetching = null;
+export async function refrescar(project) {
   if (Date.now() - lastFetch > TTL) {
     lastFetch = Date.now();
-    try { await run(['-C', project, 'fetch', '--quiet', 'origin', 'main'], 8000); } catch { /* sin red: se usa lo que haya */ }
+    fetching = run(['-C', project, 'fetch', '--quiet', 'origin', 'main'], 8000).catch(() => {}).finally(() => { fetching = null; });
   }
+  if (fetching) await fetching;
+}
+
+async function leer(project) {
+  await refrescar(project);
   try {
     const md = await run(['-C', project, 'show', 'origin/main:tablero.md'], 8000);
     return { fuente: 'origin/main', md };
@@ -75,11 +86,55 @@ export async function getPendientes(project) {
   if (!pending) {
     pending = leer(project)
       .then(({ fuente, md }) => {
-        const data = { actualizado: new Date().toISOString(), fuente, items: parsePendientes(md) };
+        const data = { actualizado: new Date().toISOString(), fuente, items: parsePendientes(md).map((it) => ({ ...it, id: itemId(it.fecha, it.encargo) })) };
         cache = { t: Date.now(), data };
         return data;
       })
       .finally(() => { pending = null; });
   }
   return pending;
+}
+
+// ---------- Entregables (solo lectura, origin/main; si no hay git, el árbol local) ----------
+export const CARPETAS = ['entregables', 'propuestas', 'informes'];
+let cacheEnt = null;
+
+function listarLocal(project) {
+  const out = [];
+  const walk = (rel) => {
+    let ents = [];
+    try { ents = fs.readdirSync(path.join(project, rel), { withFileTypes: true }); } catch { return; }
+    for (const e of ents) {
+      const r = `${rel}/${e.name}`;
+      if (e.isDirectory()) walk(r);
+      else if (e.isFile()) { try { out.push({ path: r, tam: fs.statSync(path.join(project, r)).size }); } catch {} }
+    }
+  };
+  for (const c of CARPETAS) walk(c);
+  return out;
+}
+
+export async function getEntregables(project) {
+  if (cacheEnt && Date.now() - cacheEnt.t < TTL) return cacheEnt.data;
+  await refrescar(project);
+  let raw;
+  try {
+    const out = await run(['-C', project, 'ls-tree', '-r', '-l', '-z', 'origin/main', '--', ...CARPETAS], 8000, { maxBuffer: 20_000_000 });
+    raw = out.split('\0').filter(Boolean).map((l) => {
+      const m = /^\d+ blob [0-9a-f]+\s+(\d+|-)\t(.+)$/s.exec(l);
+      return m ? { path: m[2], tam: m[1] === '-' ? 0 : Number(m[1]) } : null;
+    }).filter(Boolean);
+  } catch {
+    raw = listarLocal(project);
+  }
+  const items = raw
+    .filter((f) => path.posix.basename(f.path) !== '.gitkeep')
+    .map((f) => ({
+      path: f.path, carpeta: f.path.split('/')[0], nombre: path.posix.basename(f.path),
+      ext: path.posix.extname(f.path).slice(1).toLowerCase(), tam: f.tam,
+    }))
+    .sort((a, b) => (a.path < b.path ? 1 : a.path > b.path ? -1 : 0));
+  const data = { items };
+  cacheEnt = { t: Date.now(), data };
+  return data;
 }

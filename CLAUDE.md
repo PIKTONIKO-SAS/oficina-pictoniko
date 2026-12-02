@@ -28,11 +28,13 @@ Responsable del «va»: según la tabla
 Material: archivos, links o notas
 ```
 
-Al empezar cada sesión: `git pull`, lee `tablero.md` y dile a la persona qué espera **su** «va» y qué le pidieron otros.
+Al empezar cada sesión: `git pull`, lee `tablero.md` y dile a la persona qué espera **su** «va» y qué le pidieron otros. Si al empezar (o en un mensaje) aparece un bloque **«[Oficina 3D] Novedades para …»**, atiéndelo primero: son «va», pedidos de cambios y solicitudes hechos desde la vista 3D. Cada línea trae el comando para marcarla cuando la hayas hecho (`node herramientas/agent-office/plugin/office/bandeja.mjs aplicada|tomada <id>`); para revisar a mano: `node herramientas/agent-office/plugin/office/bandeja.mjs ver`.
 
 Reglas de responsabilidad:
 - Cada encargo entra al tablero con **Pidió** (quién lo pidió) y **Responsable** (quién da el «va», según la tabla).
+- **Con un «va» basta:** puede darlo cualquiera de los responsables de esa fila o Pic (jefe). Si lo dan varios, también vale. Nadie más. Da igual si se da en el chat de la sesión o con el botón de la vista 3D: los dos cuentan igual.
 - Si alguien pide algo del área de otro, se hace, pero el «va» final lo da el responsable del área. Avísalo y déjalo en «Esperando tu va» con su nombre.
+- Cuando des el «va» o termines algo que espera el de otro, **sube el tablero (`git push`) en ese momento**: la vista 3D de todos lo lee de GitHub.
 - Lo que sale **hacia fuera** (cliente, publicación, envío) necesita el «va» del responsable del área. Si involucra dinero o un contrato, además el de Pic.
 - No toques entregables de otra persona sin avisarle en el tablero.
 
@@ -151,7 +153,8 @@ Programa Agent Office (versión fija, revisada, con la seguridad reforzada y la 
 **Oficina compartida en vivo** (red privada Tailscale):
 - Un computador es el **SERVIDOR** (el de Pic): la oficina se enciende sola al abrir su sesión «Oficina PICTONIKO» y recibe el trabajo de todos. Se ve en http://127.0.0.1:4777, modo **Live**.
 - Los demás son **CONECTADOS**: sus sesiones envían cada evento al servidor con la clave del equipo y su nombre («Paola · Revisar carrusel»), y su personaje camina en su sala. Para ver la oficina abren en el navegador el link del equipo (`http://<IP-del-servidor>:4777/?k=<clave>`).
-- La vista 3D muestra lo que pasa **en ese momento**; no guarda historial. El panel «Pendientes de va» lista lo que espera aprobación según el tablero en GitHub (solo lectura: se aprueba en el chat de la sesión).
+- La vista 3D muestra lo que pasa **en ese momento**; no guarda historial. Desde la vista 3D, cada persona (identificada con **su clave personal**, distinta de la clave del equipo) puede: ver «Pendientes de va» y dar el va o pedir cambios en lo que le toca, ver los entregables (md, PDF, imágenes, código), crear solicitudes y recibir avisos (campana; en el computador servidor también notificaciones del sistema). Los avisos incluyen lo que cada uno le pide a su sesión. Lo hecho en la vista queda en el servidor (`privado/oficina-3d/`, nunca en git) y llega a las sesiones como «[Oficina 3D] Novedades».
+- Claves personales: las crea Pic en el servidor con `node herramientas/agent-office/plugin/office/claves.mjs crear <Persona>` y las entrega por privado. Nunca en archivos que se suban ni en el chat.
 - La clave del equipo vive solo en `.claude/settings.local.json` de cada computador. Nunca la escribas en archivos que se suban ni la pegues en el chat.
 - Si el servidor está apagado, todos siguen trabajando normal; solo no se ve el 3D compartido. Para que el panel de pendientes esté al día, sube los cambios del tablero (`git push`) apenas lo actualices.
 - Las salas salen de `.agent-office.json`; si contratas un empleado, añádelo ahí también.

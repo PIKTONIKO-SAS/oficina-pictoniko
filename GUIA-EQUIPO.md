@@ -63,6 +63,17 @@ El link solo funciona con Tailscale conectado y con el computador de Pic encendi
 - Pide como le pedirías a un equipo: «Que el Laboratorio prepare el diagnóstico de autoridad de [empresa] para el viernes». La oficina lo convierte en una ficha (qué, para quién, área, fecha, responsable) y te la confirma.
 - En la oficina 3D tu sesión camina con **tu personaje**: Juan Fernando y Paola aparecen con su nombre en su sala, no como «Jefe».
 
+## Qué puedes hacer desde la oficina 3D
+
+Arriba a la izquierda de la vista hay una barra:
+- **Identificarme:** eliges tu nombre y escribes **tu clave personal** (te la pasa Pic por privado; es distinta de la clave del equipo). Sin esto solo puedes mirar.
+- **Pendientes de «va»:** lo que espera aprobación. En lo tuyo verás **Dar va** o **Pedir cambios** (con comentario). Con el va de un responsable o de Pic basta. Lo que no es tuyo dice quién lo aprueba.
+- **Entregables:** abre los documentos, PDF e imágenes que la oficina ya subió.
+- **+ Solicitar:** pide un encargo (qué, área, para cuándo, material). Le llega al responsable del área y a Pic.
+- **Campana:** avisos de solicitudes, va, cambios y de lo que cada uno le pide a su sesión. En el computador de Pic también salen como notificación de Windows (botón «Activar notificaciones»).
+
+Lo que haces en la vista le llega a la sesión «Oficina PICTONIKO» de cada uno como **«[Oficina 3D] Novedades»** al abrirla o al escribirle; Claude lo ejecuta y lo marca como hecho. Si el computador de Pic está apagado, la vista no funciona: pide y aprueba en tu sesión como siempre.
+
 ## Todos los días
 
 - **Al empezar:** «trae los últimos cambios».
