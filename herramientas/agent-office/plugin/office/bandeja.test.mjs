@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { itemId } from './pendientes.mjs';
 import {
-  Bandeja, puedeAprobar, mensajePermiso, validarRuta, tipoArchivo, validarSolicitud, generarClave, hashClave, verificarClave, pidioDe, personaDe,
+  Bandeja, puedeAprobar, mensajePermiso, validarRuta, tipoArchivo, validarSolicitud, sanearNombre, TIPOS_PERMITIDOS, generarClave, hashClave, verificarClave, pidioDe, personaDe,
 } from './bandeja-core.mjs';
 
 test('itemId: estable y sin tildes/mayúsculas/espacios', () => {
@@ -40,13 +40,54 @@ test('validarRuta de /archivo', () => {
 });
 
 test('tipos de archivo', () => {
-  assert.deepEqual(tipoArchivo('entregables/a.PDF'), { tipo: 'application/pdf', pdf: true });
+  assert.deepEqual(tipoArchivo('entregables/a.PDF'), { tipo: 'application/pdf', pdf: true, adjunto: false });
   assert.equal(tipoArchivo('entregables/a.jpeg').tipo, 'image/jpeg');
   assert.equal(tipoArchivo('entregables/a.png').tipo, 'image/png');
   for (const e of ['md', 'html', 'svg', 'js', 'json', 'csv', 'css', 'py', 'txt', 'xyz']) {
+    assert.equal(tipoArchivo(`entregables/a.${e}`).adjunto, false, e);
     assert.equal(tipoArchivo(`entregables/a.${e}`).tipo, 'text/plain; charset=utf-8', e);
     assert.equal(tipoArchivo(`entregables/a.${e}`).pdf, false);
   }
+});
+
+test('tabla de tipos: office y zip siempre como descarga con su mime', () => {
+  const m = {
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword',
+    xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel',
+    pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', ppt: 'application/vnd.ms-powerpoint',
+    zip: 'application/zip',
+  };
+  for (const [e, mime] of Object.entries(m)) assert.deepEqual(tipoArchivo(`x/a.${e}`), { tipo: mime, pdf: false, adjunto: true }, e);
+  assert.equal(tipoArchivo('x/a.csv').adjunto, false);
+  assert.deepEqual(TIPOS_PERMITIDOS.slice().sort(), ['csv', 'doc', 'docx', 'gif', 'jpeg', 'jpg', 'md', 'pdf', 'png', 'ppt', 'pptx', 'txt', 'webp', 'xls', 'xlsx', 'zip']);
+});
+
+test('sanearNombre: sin rutas, tipos de la lista, tildes, 120 máx', () => {
+  assert.equal(sanearNombre('../x.pdf').nombre, 'x.pdf');
+  assert.equal(sanearNombre('a/b.pdf').nombre, 'b.pdf');
+  assert.equal(sanearNombre('C:\\a\\b c.PNG').nombre, 'b c.png');
+  assert.equal(sanearNombre('..\\..\\x.docx').nombre, 'x.docx');
+  assert.equal(sanearNombre('Diseño año ñandú (v2)_final-1.pdf').nombre, 'Diseño año ñandú (v2)_final-1.pdf');
+  assert.equal(sanearNombre('a<b>:c|d?.pdf').nombre, 'a_b__c_d_.pdf');
+  assert.equal(sanearNombre('.oculto.md').nombre, 'oculto.md');
+  assert.equal(sanearNombre('con.txt').nombre, '_con.txt');
+  for (const mal of ['x.exe', 'x.pdf.exe', 'x', 'x.', '.pdf', 'x.html', 'x.svg', 'x.js', '', '   ', null, 5, 'a/']) {
+    assert.ok(sanearNombre(mal).error, String(mal));
+  }
+  assert.equal(sanearNombre('x.exe').tipo, true);
+  assert.equal(sanearNombre('x.pdf.exe').tipo, true);
+  const largo = sanearNombre(`${'a'.repeat(300)}.xlsx`).nombre;
+  assert.equal(largo.length, 120);
+  assert.ok(largo.endsWith('.xlsx'));
+});
+
+test('validarRuta: privado/<nombre> sin subcarpetas', () => {
+  for (const ok of ['privado/2026-12-02-informe.docx', 'privado/Diseño final.pdf', 'privado/a (2).zip']) assert.equal(validarRuta(ok), ok);
+  for (const mal of [
+    'privado/../x', 'privado/../x.pdf', 'privado/a/b.pdf', 'privado/x', 'privado/x.exe', 'privado/x.html', 'privado/.pdf', 'privado/.env.md',
+    'privado', 'privado/', 'privado//a.pdf', 'privado/..\\a.pdf', 'privado/a%2e.pdf', 'privado/a:b.pdf', '/privado/a.pdf', 'Privado/a.pdf',
+    'privado/a\0.pdf', 'privado/./a.pdf',
+  ]) assert.equal(validarRuta(mal), null, String(mal));
 });
 
 test('validar solicitud', () => {
@@ -159,4 +200,54 @@ test('pedido-chat: ignora a Pic y no duplica', () => {
   assert.equal(b.pedidoChat('Paola', 'Haz un carrusel'), null);
   assert.equal(avisos[0].texto, 'Paola le pidió a la oficina: Haz un carrusel');
   assert.deepEqual(avisos[0].para, ['Pic']);
+});
+
+test('adjuntos: subir tmp, validar por persona, mover a la solicitud y avisar', () => {
+  const { dir, b, avisos } = nueva();
+  const buf = Buffer.from('%PDF-1.4 demo');
+  const a1 = b.subirTmp('Paola', 'brief.pdf', 'pdf', buf);
+  const a2 = b.subirTmp('Paola', 'brief.pdf', 'pdf', buf);
+  assert.ok(fs.existsSync(path.join(dir, 'adjuntos', '_tmp', `${a1.id}__brief.pdf`)));
+  assert.ok(b.validarAdjuntos('Pic', [a1.id]).error); // otra persona
+  assert.ok(b.validarAdjuntos('Paola', ['noexiste00']).error);
+  assert.ok(b.validarAdjuntos('Paola', ['__proto__']).error);
+  assert.ok(b.validarAdjuntos('Paola', Array.from({ length: 11 }, (_, i) => String(i))).error);
+  const v = b.validarAdjuntos('Paola', [a1.id, a2.id]);
+  const s = b.registrarSolicitud('Paola', { encargo: 'Hacer algo', area: 'Estudio', paraCuando: '', material: '' }, v.ok);
+  assert.deepEqual(s.adjuntos.map((a) => a.nombre), ['brief.pdf', 'brief (2).pdf']);
+  assert.match(avisos[0].texto, /\(2 adjuntos\)/);
+  assert.ok(b.buscarAdjunto(s.id, a1.id).file.startsWith(fs.realpathSync(path.join(dir, 'adjuntos', s.id))));
+  assert.equal(b.buscarAdjunto(s.id, 'ffffffffff'), null);
+  assert.equal(b.buscarAdjunto('ffffffffff', a1.id), null);
+  assert.ok(b.validarAdjuntos('Paola', [a1.id]).error); // ya usado
+  const t = b.textoSesion('Pic');
+  assert.match(t, /Adjuntos: brief\.pdf, brief \(2\)\.pdf — descárgalos con: .*bandeja\.mjs adjuntos /);
+  assert.ok(t.includes(`adjuntos ${s.id}`));
+  // sobrevive a un reinicio y al limpiar tmp de más de 24 h
+  const viejo = b.subirTmp('Paola', 'viejo.png', 'png', buf);
+  b.b.adjuntosTmp[viejo.id].en = new Date(Date.now() - 25 * 3_600_000).toISOString();
+  b.guardar();
+  const b2 = new Bandeja(dir);
+  assert.equal(b2.b.adjuntosTmp[viejo.id], undefined);
+  assert.ok(!fs.existsSync(path.join(dir, 'adjuntos', '_tmp', `${viejo.id}__viejo.png`)));
+});
+
+test('entregables privados: fecha, sin duplicar, sufijo, aviso y listado', () => {
+  const { dir, b, avisos } = nueva();
+  const r = b.subirPrivado('Paola', 'informe.docx', 'Informe del cliente', Buffer.from('x'));
+  assert.match(r.nombre, /^\d{4}-\d{2}-\d{2}-informe\.docx$/);
+  assert.equal(avisos[0].tipo, 'entregable');
+  assert.equal(avisos[0].texto, `Paola subió el entregable privado ${r.nombre} (Informe del cliente)`);
+  assert.deepEqual(avisos[0].para.sort(), ['Elkin', 'Juan Fernando', 'Pic']);
+  const r2 = b.subirPrivado('Paola', 'informe.docx', '', Buffer.from('y'));
+  assert.match(r2.nombre, /^\d{4}-\d{2}-\d{2}-informe \(2\)\.docx$/);
+  const r3 = b.subirPrivado('Pic', '2026-01-05-plan.pdf', '', Buffer.from('z'));
+  assert.equal(r3.nombre, '2026-01-05-plan.pdf');
+  const l = b.listaPrivados();
+  assert.equal(l.length, 3);
+  assert.deepEqual([l[0].fuente, l[0].carpeta, l[0].path, l[0].subidoPor], ['privado', 'privado', 'privado/2026-01-05-plan.pdf', 'Pic']);
+  assert.ok(b.buscarPrivado(r.nombre).startsWith(fs.realpathSync(path.join(dir, 'entregables'))));
+  assert.equal(b.buscarPrivado('../bandeja.json'), null);
+  assert.equal(b.buscarPrivado('noexiste.pdf'), null);
+  assert.equal(new Bandeja(dir).listaPrivados().length, 3);
 });

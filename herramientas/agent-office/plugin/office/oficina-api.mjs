@@ -5,10 +5,10 @@ import path from 'node:path';
 import { getPendientes, getEntregables, refrescar, run, PERSONAS } from './pendientes.mjs';
 import {
   Bandeja, dataDir, personaDe, puedeAprobar, mensajePermiso, validarRuta, tipoArchivo, validarSolicitud,
+  sanearNombre, MAX_ARCHIVO, CARPETA_PRIVADA,
 } from './bandeja-core.mjs';
 
 const MAX_BODY = 20_000;
-const MAX_ARCHIVO = 25 * 1024 * 1024;
 const COOKIE = 'office_p';
 const SESION_SEG = 60 * 86_400;
 
@@ -55,6 +55,39 @@ export function crearApi({ project, broadcast }) {
     req.on('error', () => resolve(null));
   });
 
+  // POST binario crudo (application/octet-stream). Las comprobaciones previas las hace el llamador con
+  // rechazar(); aquí solo se lee el cuerpo con tope de MAX_ARCHIVO. Devuelve Buffer o null (ya respondió).
+  const rechazar = (req, res, code, error) => {
+    json(res, code, { error }, { connection: 'close' });
+    let n = 0; // se descarta lo que siga llegando, con tope
+    req.on('data', (c) => { n += c.length; if (n > MAX_ARCHIVO + 1_048_576) req.destroy(); });
+    req.on('error', () => {});
+    req.resume();
+    return null;
+  };
+  // Origen + tipo de contenido. navegador=true: Origin ausente o igual al host; false: sin Origin. Devuelve true si pasa.
+  const previoBinario = (req, res, { navegador }) => {
+    const origin = req.headers.origin;
+    if (navegador ? (origin && origin !== `http://${req.headers.host}`) : origin) { rechazar(req, res, 403, 'Origen no permitido'); return false; }
+    if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/octet-stream')) { rechazar(req, res, 415, 'Se espera application/octet-stream'); return false; }
+    return true;
+  };
+  const leerBinario = (req, res) => new Promise((resolve) => {
+    const len = Number(req.headers['content-length']);
+    if (len > MAX_ARCHIVO) return resolve(rechazar(req, res, 413, 'Archivo demasiado grande (máx 25 MB)'));
+    const trozos = [];
+    let total = 0;
+    let corto = false;
+    req.on('data', (c) => {
+      if (corto) return;
+      total += c.length;
+      if (total > MAX_ARCHIVO) { corto = true; trozos.length = 0; resolve(rechazar(req, res, 413, 'Archivo demasiado grande (máx 25 MB)')); return; }
+      trozos.push(c);
+    });
+    req.on('end', () => { if (!corto) resolve(Buffer.concat(trozos)); });
+    req.on('error', () => resolve(null));
+  });
+
   async function revisar() {
     try {
       const d = await getPendientes(project);
@@ -62,14 +95,28 @@ export function crearApi({ project, broadcast }) {
     } catch { /* sin tablero: se reintenta */ }
   }
 
-  async function archivo(res, ruta) {
-    const headers = (tipo, pdf, len) => ({
+  // Cabeceras de un archivo servido. Office/zip siempre como descarga; con descargar=1 cualquiera.
+  const cabeceras = (nombre, tipo, len, descargar) => {
+    const enc = encodeURIComponent(nombre).replace(/['()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+    const adjunto = descargar || tipo.adjunto;
+    return {
       'content-type': tipo.tipo, 'content-length': len, 'x-content-type-options': 'nosniff',
-      'content-disposition': 'inline', 'cache-control': 'no-store',
-      ...(pdf ? {} : { 'content-security-policy': "sandbox; default-src 'none'; img-src 'self'" }),
-    });
+      'content-disposition': adjunto ? `attachment; filename*=UTF-8''${enc}` : 'inline', 'cache-control': 'no-store',
+      ...(tipo.pdf ? {} : { 'content-security-policy': "sandbox; default-src 'none'; img-src 'self'" }),
+    };
+  };
+
+  async function archivo(res, ruta, descargar) {
+    const nombre = path.posix.basename(ruta);
     const tipo = tipoArchivo(ruta);
     let buf = null;
+    if (ruta.split('/')[0] === CARPETA_PRIVADA) { // entregables privados: <data>/entregables, nunca git
+      const real = bandeja.buscarPrivado(nombre);
+      if (!real) return err(res, 404, 'No existe');
+      if (fs.statSync(real).size > MAX_ARCHIVO) return err(res, 413, 'Archivo demasiado grande');
+      buf = fs.readFileSync(real);
+      return void res.writeHead(200, cabeceras(nombre, tipo, buf.length, descargar)).end(buf);
+    }
     await refrescar(project);
     try {
       buf = await run(['-C', project, 'cat-file', 'blob', `origin/main:${ruta}`], 10_000, { encoding: 'buffer', maxBuffer: MAX_ARCHIVO + 1 });
@@ -86,7 +133,7 @@ export function crearApi({ project, broadcast }) {
       } catch { return err(res, 404, 'No existe'); }
     }
     if (buf.length > MAX_ARCHIVO) return err(res, 413, 'Archivo demasiado grande');
-    res.writeHead(200, headers(tipo, tipo.pdf, buf.length)).end(buf);
+    res.writeHead(200, cabeceras(nombre, tipo, buf.length, descargar)).end(buf);
   }
 
   // Devuelve true si la petición era de esta API (y ya se respondió o se está respondiendo).
@@ -138,12 +185,18 @@ export function crearApi({ project, broadcast }) {
       json(res, 200, bandeja.enriquecer(item, persona));
     });
 
-    if (m === 'GET' && p === '/entregables') return guard(async () => json(res, 200, await getEntregables(project)));
+    if (m === 'GET' && p === '/entregables') return guard(async () => {
+      const d = await getEntregables(project);
+      // privados primero (más recientes arriba), luego los de GitHub
+      json(res, 200, { ...d, items: [...bandeja.listaPrivados(), ...d.items.map((i) => ({ ...i, fuente: 'github' }))] });
+    });
 
     if (m === 'GET' && p === '/archivo') return guard(async () => {
       const ruta = validarRuta(u.searchParams.get('path'));
       if (!ruta) return err(res, 400, 'Ruta no permitida');
-      await archivo(res, ruta);
+      // PICTONIKO: lo confidencial de clientes solo con clave personal (no basta la clave del equipo)
+      if (ruta.split('/')[0] === CARPETA_PRIVADA && !quien(req)) return err(res, 401, 'Identifícate para ver entregables privados');
+      await archivo(res, ruta, u.searchParams.get('descargar') === '1');
     });
 
     if (m === 'POST' && p === '/solicitud') return guard(async () => {
@@ -152,7 +205,46 @@ export function crearApi({ project, broadcast }) {
       if (!persona) return err(res, 401, 'Identifícate con tu clave personal');
       const v = validarSolicitud(b);
       if (v.error) return err(res, 400, v.error);
-      json(res, 200, bandeja.registrarSolicitud(persona, v.ok));
+      const adj = bandeja.validarAdjuntos(persona, b.adjuntos);
+      if (adj.error) return err(res, 400, adj.error);
+      json(res, 200, bandeja.registrarSolicitud(persona, v.ok, adj.ok));
+    });
+
+    // ---- adjuntos de solicitudes ----
+    if (m === 'POST' && p === '/adjuntos') return guard(async () => {
+      if (!previoBinario(req, res, { navegador: true })) return;
+      const persona = quien(req);
+      if (!persona) return void rechazar(req, res, 401, 'Identifícate con tu clave personal');
+      const n = sanearNombre(u.searchParams.get('nombre'));
+      if (n.error) return void rechazar(req, res, n.tipo ? 415 : 400, n.error);
+      const buf = await leerBinario(req, res); if (!buf) return;
+      if (!buf.length) return err(res, 400, 'Archivo vacío');
+      json(res, 200, bandeja.subirTmp(persona, n.nombre, n.ext, buf));
+    });
+    if (m === 'GET' && p === '/adjunto') return guard(async () => {
+      // navegador con sesión personal, o sesión de Claude (Node: sin Origin ni cabeceras Sec-Fetch)
+      if (!quien(req) && (req.headers.origin || req.headers['sec-fetch-site'])) return err(res, 401, 'Identifícate con tu clave personal');
+      const sol = u.searchParams.get('sol');
+      const id = u.searchParams.get('id');
+      const a = /^[0-9a-f]{10}$/.test(sol || '') && /^[0-9a-f]{10}$/.test(id || '') ? bandeja.buscarAdjunto(sol, id) : null;
+      if (!a) return err(res, 404, 'No existe');
+      const buf = fs.readFileSync(a.file);
+      res.writeHead(200, cabeceras(a.nombre, tipoArchivo(a.nombre), buf.length, u.searchParams.get('descargar') === '1')).end(buf);
+    });
+
+    // ---- entregables privados (solo sesiones de Claude: token del equipo, sin Origin) ----
+    if (m === 'POST' && p === '/entregables-privados') return guard(async () => {
+      if (!previoBinario(req, res, { navegador: false })) return;
+      const user = personaDe(cleanUser(u.searchParams.get('user')));
+      if (!user) return void rechazar(req, res, 400, 'user inválido');
+      const n = sanearNombre(u.searchParams.get('nombre'));
+      if (n.error) return void rechazar(req, res, n.tipo ? 415 : 400, n.error);
+      const encargo = u.searchParams.get('encargo') || '';
+      if (encargo.length > 200) return void rechazar(req, res, 400, 'encargo demasiado largo (máx 200)');
+      const buf = await leerBinario(req, res); if (!buf) return;
+      if (!buf.length) return err(res, 400, 'Archivo vacío');
+      const r = bandeja.subirPrivado(user, n.nombre, encargo, buf);
+      json(res, 200, { nombre: r.nombre, tam: r.tam, ext: r.ext, path: `${CARPETA_PRIVADA}/${r.nombre}` });
     });
     if (m === 'GET' && p === '/solicitudes') { json(res, 200, { items: bandeja.listaSolicitudes() }); return true; }
 

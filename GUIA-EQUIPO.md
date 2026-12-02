@@ -69,7 +69,8 @@ Arriba a la izquierda de la vista hay una barra:
 - **Identificarme:** eliges tu nombre y escribes **tu clave personal** (te la pasa Pic por privado; es distinta de la clave del equipo). Sin esto solo puedes mirar.
 - **Pendientes de «va»:** lo que espera aprobación. En lo tuyo verás **Dar va** o **Pedir cambios** (con comentario). Con el va de un responsable o de Pic basta. Lo que no es tuyo dice quién lo aprueba.
 - **Entregables:** abre los documentos, PDF e imágenes que la oficina ya subió.
-- **+ Solicitar:** pide un encargo (qué, área, para cuándo, material). Le llega al responsable del área y a Pic.
+- **+ Solicitar:** pide un encargo (qué, área, para cuándo, material). Puedes **adjuntar** imágenes, PDF, Word, Excel, PowerPoint, CSV o ZIP (hasta 25 MB c/u, máx 10). Le llega al responsable del área y a Pic. Los adjuntos quedan solo en el servidor de la oficina, nunca en GitHub.
+- **Descargar:** en Entregables y en el visor, cada archivo tiene «Descargar». Si quieres un entregable en PDF, Word, Excel o PowerPoint, pídeselo así a tu sesión. Los **privados** (confidenciales de clientes) solo se abren identificado.
 - **Campana:** avisos de solicitudes, va, cambios y de lo que cada uno le pide a su sesión. En el computador de Pic también salen como notificación de Windows (botón «Activar notificaciones»).
 
 Lo que haces en la vista le llega a la sesión «Oficina PICTONIKO» de cada uno como **«[Oficina 3D] Novedades»** al abrirla o al escribirle; Claude lo ejecuta y lo marca como hecho. Si el computador de Pic está apagado, la vista no funciona: pide y aprueba en tu sesión como siempre.

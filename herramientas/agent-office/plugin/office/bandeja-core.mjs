@@ -68,24 +68,63 @@ export function mensajePermiso(item) {
   return r.length ? `Solo pueden dar el va: ${r.join(', ')} o Pic` : 'Solo puede dar el va: Pic';
 }
 
-// ---------- Validación de ruta de /archivo ----------
+// ---------- Tipos permitidos, nombres y validación de ruta de /archivo ----------
+export const MAX_ARCHIVO = 25 * 1024 * 1024;
+const IMG = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
+// Se sirven siempre como descarga (attachment) con su mime real
+const DESCARGA = {
+  doc: 'application/msword',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xls: 'application/vnd.ms-excel',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  ppt: 'application/vnd.ms-powerpoint',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  zip: 'application/zip',
+};
+// Extensiones permitidas para adjuntos y entregables privados
+export const TIPOS_PERMITIDOS = ['pdf', 'png', 'jpg', 'jpeg', 'webp', 'gif', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'csv', 'txt', 'md', 'zip'];
+const extDe = (n) => path.posix.extname(String(n)).slice(1).toLowerCase();
+
+// Nombre de archivo seguro: sin rutas, solo letras/números/espacio . _ - ( ), máx 120, extensión de la lista.
+// Devuelve {nombre, ext} o {error}.
+export function sanearNombre(raw) {
+  if (typeof raw !== 'string' || !raw.trim() || raw.length > 1000) return { error: 'Nombre de archivo inválido' };
+  let n = raw.normalize('NFC').replace(/\0/g, '').split(/[\\/]/).pop();
+  n = n.replace(/[^\p{L}\p{N} ._()-]/gu, '_').replace(/ +/g, ' ').trim().replace(/^[.\s]+/, '');
+  const ext = extDe(n);
+  if (!ext || !TIPOS_PERMITIDOS.includes(ext)) return { error: `Tipo de archivo no permitido. Opciones: ${TIPOS_PERMITIDOS.join(', ')}`, tipo: true };
+  let base = n.slice(0, n.length - ext.length - 1).replace(/[.\s]+$/, '');
+  if (!base) base = 'archivo';
+  if (/^(con|prn|aux|nul|com\d|lpt\d)$/i.test(base)) base = `_${base}`;
+  base = base.slice(0, 120 - ext.length - 1).replace(/[.\s]+$/, '') || 'archivo';
+  return { nombre: `${base}.${ext}`, ext };
+}
+
 export const CARPETAS_ARCHIVO = ['entregables', 'propuestas', 'informes'];
+export const CARPETA_PRIVADA = 'privado';
+const NOMBRE_OK = /^[\p{L}\p{N}_()-][\p{L}\p{N} ._()-]*$/u;
 export function validarRuta(p) {
   if (typeof p !== 'string' || !p || p.length > 300) return null;
-  if (/[\\:%\0-\x1f]/.test(p)) return null;
+  if (/[\:%\0-\x1f]/.test(p)) return null;
   if (p.startsWith('/') || p.endsWith('/')) return null;
   const segs = p.split('/');
   if (segs.some((s) => s === '' || s === '.' || s === '..')) return null;
   if (path.posix.normalize(p) !== p) return null;
+  // Entregables privados: solo privado/<nombre> (sin subcarpetas) con tipo y nombre válidos
+  if (segs[0] === CARPETA_PRIVADA) {
+    if (segs.length !== 2 || !NOMBRE_OK.test(segs[1]) || !TIPOS_PERMITIDOS.includes(extDe(segs[1]))) return null;
+    return p;
+  }
   if (!CARPETAS_ARCHIVO.includes(segs[0]) || segs.length < 2) return null;
   return p;
 }
-const IMG = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
+// -> {tipo, pdf, adjunto}: pdf = inline sin CSP; adjunto = se sirve siempre como descarga
 export function tipoArchivo(ruta) {
-  const ext = path.posix.extname(ruta).slice(1).toLowerCase();
-  if (ext === 'pdf') return { tipo: 'application/pdf', pdf: true };
-  if (IMG[ext]) return { tipo: IMG[ext], pdf: false };
-  return { tipo: 'text/plain; charset=utf-8', pdf: false };
+  const ext = extDe(ruta);
+  if (ext === 'pdf') return { tipo: 'application/pdf', pdf: true, adjunto: false };
+  if (IMG[ext]) return { tipo: IMG[ext], pdf: false, adjunto: false };
+  if (DESCARGA[ext]) return { tipo: DESCARGA[ext], pdf: false, adjunto: true };
+  return { tipo: 'text/plain; charset=utf-8', pdf: false, adjunto: false };
 }
 
 // ---------- Solicitudes ----------
@@ -125,9 +164,13 @@ export class Bandeja {
     this.b = {
       aprobaciones: b.aprobaciones || [], solicitudes: b.solicitudes || [], avisos: b.avisos || [],
       vistos: b.vistos || {}, conocidos: b.conocidos || [], sembrado: !!b.sembrado,
+      adjuntosTmp: b.adjuntosTmp || {}, entregablesPrivados: b.entregablesPrivados || [],
     };
+    this.dirAdjuntos = path.join(dir, 'adjuntos');
+    this.dirEntregables = path.join(dir, 'entregables');
     this.sesiones = leerJson(this.fSesiones, {});
     this.podarSesiones(true);
+    this.limpiarTmp();
     this.fallos = new Map(); // ip|persona -> [timestamps]
     this.recientes = new Map(); // user|texto -> ms (pedido-chat)
   }
@@ -225,15 +268,127 @@ export class Bandeja {
   }
 
   // --- solicitudes ---
-  registrarSolicitud(persona, v) {
+  // ids = adjuntos tmp ya validados con validarAdjuntos(); se mueven a adjuntos/<solId>/
+  registrarSolicitud(persona, v, ids = []) {
     const responsables = RESP_AREA[v.area];
-    const sol = { id: nid(), ...v, responsables, por: persona, en: new Date().toISOString(), estado: 'nueva' };
+    const sol = { id: nid(), ...v, responsables, por: persona, en: new Date().toISOString(), estado: 'nueva', adjuntos: [] };
+    if (ids.length) sol.adjuntos = this.moverAdjuntos(sol.id, ids);
     this.b.solicitudes.push(sol);
     if (this.b.solicitudes.length > 1000) this.b.solicitudes.splice(0, this.b.solicitudes.length - 1000);
-    this.avisar('solicitud', `${persona} pidió (${sol.area}): «${una(sol.encargo, 120)}»`, persona, conPic(responsables), { solicitudId: sol.id });
+    const n = sol.adjuntos.length;
+    const conAdj = n ? ` (${n} adjunto${n === 1 ? '' : 's'})` : '';
+    this.avisar('solicitud', `${persona} pidió (${sol.area})${conAdj}: «${una(sol.encargo, 120)}»`, persona, conPic(responsables), { solicitudId: sol.id });
     this.onCambio();
     return sol;
   }
+  // --- adjuntos ---
+  limpiarTmp() {
+    const lim = Date.now() - 86_400_000;
+    let cambio = false;
+    for (const [id, a] of Object.entries(this.b.adjuntosTmp)) {
+      if (!a || !(Date.parse(a.en) > lim)) {
+        try { fs.rmSync(path.join(this.dirAdjuntos, '_tmp', `${id}__${a?.nombre || ''}`), { force: true }); } catch {}
+        delete this.b.adjuntosTmp[id]; cambio = true;
+      }
+    }
+    try { // huérfanos (subidas que no llegaron a registrarse)
+      const t = path.join(this.dirAdjuntos, '_tmp');
+      for (const f of fs.readdirSync(t)) {
+        const fp = path.join(t, f);
+        if (fs.statSync(fp).mtimeMs < lim) fs.rmSync(fp, { force: true });
+      }
+    } catch {}
+    if (cambio) { try { this.guardar(); } catch {} }
+  }
+  // Guarda un adjunto temporal subido por `persona`. Devuelve {id, nombre, tam, ext}
+  subirTmp(persona, nombreSaneado, ext, buf) {
+    this.limpiarTmp();
+    const id = nid();
+    const t = path.join(this.dirAdjuntos, '_tmp');
+    fs.mkdirSync(t, { recursive: true });
+    const f = path.join(t, `${id}__${nombreSaneado}`);
+    fs.writeFileSync(`${f}.part`, buf);
+    fs.renameSync(`${f}.part`, f);
+    this.b.adjuntosTmp[id] = { nombre: nombreSaneado, tam: buf.length, ext, por: persona, en: new Date().toISOString() };
+    this.guardar();
+    return { id, nombre: nombreSaneado, tam: buf.length, ext };
+  }
+  // -> {error} o {ok: ids únicos}. Solo ids tmp subidos por la misma persona.
+  validarAdjuntos(persona, ids) {
+    if (ids == null) return { ok: [] };
+    if (!Array.isArray(ids) || ids.length > 10) return { error: 'Máximo 10 adjuntos' };
+    const unicosIds = unicos(ids);
+    for (const id of unicosIds) {
+      const a = typeof id === 'string' && Object.hasOwn(this.b.adjuntosTmp, id) ? this.b.adjuntosTmp[id] : null;
+      if (!a || a.por !== persona) return { error: 'Adjunto no válido o ya usado. Súbelo de nuevo.' };
+      if (!fs.existsSync(path.join(this.dirAdjuntos, '_tmp', `${id}__${a.nombre}`))) return { error: 'Adjunto no válido o ya usado. Súbelo de nuevo.' };
+    }
+    return { ok: unicosIds };
+  }
+  moverAdjuntos(solId, ids) {
+    const dest = path.join(this.dirAdjuntos, solId);
+    fs.mkdirSync(dest, { recursive: true });
+    const out = [];
+    for (const id of ids) {
+      const a = this.b.adjuntosTmp[id];
+      let nombre = a.nombre;
+      for (let n = 2; out.some((x) => x.nombre === nombre); n++) nombre = a.nombre.replace(/(\.[^.]+)$/, ` (${n})$1`);
+      fs.renameSync(path.join(this.dirAdjuntos, '_tmp', `${id}__${a.nombre}`), path.join(dest, `${id}__${nombre}`));
+      delete this.b.adjuntosTmp[id];
+      out.push({ id, nombre, tam: a.tam, ext: a.ext });
+    }
+    return out;
+  }
+  // -> {file, nombre, ext, tam} o null
+  buscarAdjunto(solId, adjId) {
+    const s = this.b.solicitudes.find((x) => x.id === solId);
+    const a = s && (s.adjuntos || []).find((x) => x.id === adjId);
+    if (!a) return null;
+    try {
+      const raiz = fs.realpathSync(path.join(this.dirAdjuntos, solId));
+      const real = fs.realpathSync(path.join(raiz, `${a.id}__${a.nombre}`));
+      if (!real.startsWith(raiz + path.sep) || !fs.statSync(real).isFile()) return null;
+      return { file: real, nombre: a.nombre, ext: a.ext, tam: a.tam };
+    } catch { return null; }
+  }
+
+  // --- entregables privados (confidenciales; viven en <data>/entregables, nunca en git) ---
+  subirPrivado(user, nombreSaneado, encargo, buf) {
+    fs.mkdirSync(this.dirEntregables, { recursive: true });
+    const fecha = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const base = /^\d{4}-\d{2}-\d{2}-/.test(nombreSaneado) ? nombreSaneado : `${fecha}-${nombreSaneado}`;
+    const m = /^(.*?)(\.[^.]+)$/.exec(base);
+    let nombre = base;
+    for (let n = 2; ; n++) {
+      try { fs.writeFileSync(path.join(this.dirEntregables, nombre), buf, { flag: 'wx' }); break; } catch (e) {
+        if (e.code !== 'EEXIST' || n > 200) throw e;
+        nombre = `${m[1]} (${n})${m[2]}`;
+      }
+    }
+    const reg = { nombre, tam: buf.length, ext: extDe(nombre), subidoPor: user, encargo: una(encargo, 200), en: new Date().toISOString() };
+    this.b.entregablesPrivados.push(reg);
+    if (this.b.entregablesPrivados.length > 2000) this.b.entregablesPrivados.splice(0, this.b.entregablesPrivados.length - 2000);
+    const texto = `${user} subió el entregable privado ${nombre}${reg.encargo ? ` (${reg.encargo})` : ''}`;
+    this.avisar('entregable', texto, user, PERSONAS.filter((p) => p !== user), { entregablePrivado: nombre });
+    this.onCambio();
+    return reg;
+  }
+  listaPrivados() {
+    return [...this.b.entregablesPrivados].reverse().map((r) => ({
+      path: `${CARPETA_PRIVADA}/${r.nombre}`, carpeta: CARPETA_PRIVADA, nombre: r.nombre, ext: r.ext, tam: r.tam,
+      fuente: 'privado', subidoPor: r.subidoPor, encargo: r.encargo, en: r.en,
+    }));
+  }
+  // privado/<nombre> -> ruta real dentro de <data>/entregables o null
+  buscarPrivado(nombre) {
+    try {
+      const raiz = fs.realpathSync(this.dirEntregables);
+      const real = fs.realpathSync(path.join(raiz, nombre));
+      if (!real.startsWith(raiz + path.sep) || !fs.statSync(real).isFile()) return null;
+      return real;
+    } catch { return null; }
+  }
+
   listaSolicitudes() { return this.b.solicitudes.slice(-100).reverse(); }
 
   // --- detectar nuevos pendientes (el primer pase solo siembra) ---
@@ -288,7 +443,8 @@ export class Bandeja {
     }
     for (const s of this.b.solicitudes) {
       if (s.estado !== 'nueva' || !es(s.responsables)) continue;
-      lineas.push(`Solicitud nueva desde la oficina 3D de ${s.por}: «${una(s.encargo, 300)}» (área ${s.area}, para cuándo: ${una(s.paraCuando, 40) || 'sin fecha'}, material: ${una(s.material, 300) || 'ninguno'}) [sol:${s.id}]. Conviértela en ficha en tablero.md (Pidió = ${s.por}) y marca: ${BANDEJA_CLI} tomada ${s.id}`);
+      const adj = (s.adjuntos || []).length ? ` Adjuntos: ${una(s.adjuntos.map((a) => a.nombre).join(', '), 300)} — descárgalos con: ${BANDEJA_CLI} adjuntos ${s.id}` : '';
+      lineas.push(`Solicitud nueva desde la oficina 3D de ${s.por}: «${una(s.encargo, 300)}» (área ${s.area}, para cuándo: ${una(s.paraCuando, 40) || 'sin fecha'}, material: ${una(s.material, 300) || 'ninguno'}).${adj} [sol:${s.id}] Conviértela en ficha en tablero.md (Pidió = ${s.por}) y marca: ${BANDEJA_CLI} tomada ${s.id}`);
     }
     const d = desde ? Date.parse(desde) : NaN;
     if (!isNaN(d)) {
