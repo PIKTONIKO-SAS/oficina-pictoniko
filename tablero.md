@@ -18,6 +18,7 @@ Cada fila lleva **Pidió** (quién lo encargó) y **Responsable del «va»** (Pi
 
 | Fecha | Encargo | Empleado | Nota |
 |---|---|---|---|
+| 2026-12-02 | Reel en After Effects (máx. 45 s) para cliente de ropa deportiva, según referencia de tendencia (desde 3D). Pidió: Paola · Va: Paola | estudio-diseno + paola | Se hace en el computador de Paola (tiene After Effects y el material). Entregable en `privado/` (cliente) |
 
 ## En cola
 
