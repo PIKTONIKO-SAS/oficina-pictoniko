@@ -443,7 +443,8 @@ export class Bandeja {
     const p = personaDe(user) || una(user, 24);
     if (!p || p === 'Pic') return null;
     const t = una(prompt, 160);
-    if (!t || /^<(task-notification|agent-message)\b/.test(t)) return null;
+    // mensajes automáticos de la app (no los escribió la persona): no son pedidos
+    if (!t || /^</.test(t)) return null;
     const texto = `${p} le pidió a la oficina: ${t}`;
     const k = `${p}|${texto}`;
     const ahora = Date.now();
