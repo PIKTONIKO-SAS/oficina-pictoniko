@@ -2,12 +2,11 @@
 # Uso (en PowerShell, dentro de la carpeta oficina-pictoniko):
 #   powershell -ExecutionPolicy Bypass -File .\configurar-oficina.ps1
 # Escribe solo archivos personales que NO se suben a GitHub:
-#   .claude\settings.local.json  (plugin 3D, tu nombre y la clave del equipo)
+#   .claude\settings.local.json  (oficina 3D: tu nombre y la clave del equipo)
 #   CLAUDE.local.md              (quien usa este computador)
 
 $ErrorActionPreference = 'Stop'
 $repo = $PSScriptRoot
-$plugin = Join-Path $repo 'herramientas\agent-office'
 
 Write-Host ''
 Write-Host '=== Oficina PICTONIKO: configurar este computador ===' -ForegroundColor Cyan
@@ -49,6 +48,7 @@ if ($papel -eq '1') {
   if ($clave.Length -lt 24) { throw 'La clave debe tener 24 caracteres o mas.' }
   $envVars.AGENT_OFFICE_TOKEN = $clave
   $envVars.AGENT_OFFICE_BIND = $ip
+  $envVars.AGENT_OFFICE_AUTOSTART = '1'   # el servidor enciende la oficina al abrir la sesion
   $linkEquipo = "http://$($ip):4777/?k=$clave"
 } elseif ($papel -eq '2') {
   $ipServidor = (Read-Host 'IP de Tailscale del SERVIDOR (100.x.x.x)').Trim()
@@ -61,8 +61,6 @@ if ($papel -eq '1') {
 }
 
 $settings = [ordered]@{
-  extraKnownMarketplaces = @{ 'agent-office' = @{ source = @{ source = 'directory'; path = $plugin }; autoUpdate = $false } }
-  enabledPlugins = @{ 'agent-office@agent-office' = $true }
   env = $envVars
 }
 $dir = Join-Path $repo '.claude'
@@ -84,7 +82,7 @@ $local = @"
 Write-Host ''
 Write-Host "Listo. Este computador queda como $($yo.n)." -ForegroundColor Green
 if ($papel -eq '1') {
-  Write-Host 'Abre la oficina en la sesion con /agent-office:office'
+  Write-Host 'La oficina se enciende sola al abrir la sesion Oficina PICTONIKO en esta carpeta.'
   Write-Host 'Link para el equipo (pasalo SOLO por un canal privado, contiene la clave):' -ForegroundColor Yellow
   Write-Host "  $linkEquipo"
   Write-Host 'Clave del equipo (para el configurador de los demas):' -ForegroundColor Yellow

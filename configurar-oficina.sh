@@ -3,11 +3,10 @@
 # Uso (en Terminal, dentro de la carpeta oficina-pictoniko):
 #   bash configurar-oficina.sh
 # Escribe solo archivos personales que NO se suben a GitHub:
-#   .claude/settings.local.json  (plugin 3D, tu nombre y la clave del equipo)
+#   .claude/settings.local.json  (oficina 3D: tu nombre y la clave del equipo)
 #   CLAUDE.local.md              (quien usa este computador)
 set -e
 repo="$(cd "$(dirname "$0")" && pwd)"
-plugin="$repo/herramientas/agent-office"
 
 echo ""
 echo "=== Oficina PICTONIKO: configurar este Mac ==="
@@ -56,13 +55,8 @@ fi
 mkdir -p "$repo/.claude"
 f="$repo/.claude/settings.local.json"
 [ -f "$f" ] && cp "$f" "$f.bak"
-plugin_json="$(printf '%s' "$plugin" | sed 's/\\/\\\\/g; s/"/\\"/g')"
 cat > "$f" <<EOF
 {
-  "extraKnownMarketplaces": {
-    "agent-office": { "source": { "source": "directory", "path": "$plugin_json" }, "autoUpdate": false }
-  },
-  "enabledPlugins": { "agent-office@agent-office": true },
   "env": {
     "AGENT_OFFICE_AUTOSTART": "0",
     "AGENT_OFFICE_USER": "$n"$extra

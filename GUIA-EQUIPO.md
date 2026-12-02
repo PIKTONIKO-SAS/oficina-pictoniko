@@ -47,7 +47,7 @@ El configurador pregunta:
 
 ## Paso 3 · Abrir tu sesión
 
-En la app de Claude, pestaña **Code** → **Nueva sesión** → «Elegir entorno» → **Esta computadora** → elige la carpeta `oficina-pictoniko` que clonaste. Nómbrala **Oficina PICTONIKO**. Si pregunta por el plugin `agent-office`, acepta.
+En la app de Claude, pestaña **Code** → **Nueva sesión** → «Elegir entorno» → **Esta computadora** → elige la carpeta `oficina-pictoniko` que clonaste. Nómbrala **Oficina PICTONIKO**. Si la app ofrece instalar el plugin `agent-office`, di que **no**: la oficina ya viene conectada en la carpeta.
 
 Primer mensaje: «Trae los últimos cambios, lee CLAUDE.md y dime qué tengo pendiente».
 

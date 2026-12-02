@@ -146,18 +146,16 @@ Después: añádelo al organigrama, explica a Pic en 3 líneas qué hace y recu�
 
 ## Oficina 3D
 
-Plugin Agent Office (versión fija, revisada, con la seguridad reforzada y la marca PICTONIKO) dentro de este repositorio en `herramientas/agent-office/`. El código fuente del diseño 3D está en el computador de Pic (`F:\CLAUDE\herramientas\agent-office\`). Cada computador se configura una vez con `configurar-oficina.ps1`.
+Programa Agent Office (versión fija, revisada, con la seguridad reforzada y la marca PICTONIKO) dentro de este repositorio en `herramientas/agent-office/`. **No se instala como plugin**: los avisos los mandan los hooks de `.claude/settings.json` (se suben a GitHub, así que cada sesión abierta en esta carpeta queda conectada sola). Si la app ofrece instalar el plugin `agent-office`, di que no (duplicaría los personajes). El código fuente del diseño 3D está en el computador de Pic (`F:\CLAUDE\herramientas\agent-office\`). Cada computador se configura una vez con `configurar-oficina.ps1` (Windows) o `configurar-oficina.sh` (Mac).
 
 **Oficina compartida en vivo** (red privada Tailscale):
-- Un computador es el **SERVIDOR** (el de Pic): muestra la oficina y recibe el trabajo de todos. Se abre con `/agent-office:office`.
-- Los demás son **CONECTADOS**: sus agentes envían cada evento al servidor con la clave del equipo y su nombre («Paola · Revisar carrusel»). Para ver la oficina abren en el navegador el link del equipo (`http://<IP-del-servidor>:4777/?k=<clave>`). No necesitan correr la oficina en su computador.
+- Un computador es el **SERVIDOR** (el de Pic): la oficina se enciende sola al abrir su sesión «Oficina PICTONIKO» y recibe el trabajo de todos. Se ve en http://127.0.0.1:4777, modo **Live**.
+- Los demás son **CONECTADOS**: sus sesiones envían cada evento al servidor con la clave del equipo y su nombre («Paola · Revisar carrusel»), y su personaje camina en su sala. Para ver la oficina abren en el navegador el link del equipo (`http://<IP-del-servidor>:4777/?k=<clave>`).
+- La vista 3D muestra lo que pasa **en ese momento**; no guarda historial. El panel «Pendientes de va» lista lo que espera aprobación según el tablero en GitHub (solo lectura: se aprueba en el chat de la sesión).
 - La clave del equipo vive solo en `.claude/settings.local.json` de cada computador. Nunca la escribas en archivos que se suban ni la pegues en el chat.
-- Si el servidor está apagado, todos siguen trabajando normal; solo no se ve el 3D compartido.
-
-- Abrirla (servidor o modo solo): `/agent-office:office` (o «abre la oficina 3D»). En el servidor se ve en http://127.0.0.1:4777, modo **Live**.
-- Cerrarla: `/agent-office:office-stop`.
+- Si el servidor está apagado, todos siguen trabajando normal; solo no se ve el 3D compartido. Para que el panel de pendientes esté al día, sube los cambios del tablero (`git push`) apenas lo actualices.
 - Las salas salen de `.agent-office.json`; si contratas un empleado, añádelo ahí también.
-- **No usar** `/agent-office:setup` aquí (está pensado para proyectos de código) ni actualizar el plugin desde GitHub sin revisarlo otra vez.
+- No actualizar el programa desde GitHub sin revisarlo otra vez.
 
 ## Conectores disponibles
 
