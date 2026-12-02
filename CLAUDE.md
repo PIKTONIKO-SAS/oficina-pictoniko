@@ -33,6 +33,7 @@ Al empezar cada sesión: `git pull`, lee `tablero.md` y dile a la persona qué e
 Reglas de responsabilidad:
 - Cada encargo entra al tablero con **Pidió** (quién lo pidió) y **Responsable** (quién da el «va», según la tabla).
 - **Con un «va» basta:** puede darlo cualquiera de los responsables de esa fila o Pic (jefe). Si lo dan varios, también vale. Nadie más. Da igual si se da en el chat de la sesión o con el botón de la vista 3D: los dos cuentan igual.
+- **Excepción: dinero y contratos** (precios, cotizaciones, pagos, descuentos, contratos, compromisos de plazo o alcance con un cliente). Si el va no es de Pic, **no lo ejecutes**: deja la fila en «Esperando tu va» con «falta va de Pic (dinero/contrato)», súbelo y díselo a la persona. Solo corre cuando Pic también dé su va.
 - Si alguien pide algo del área de otro, se hace, pero el «va» final lo da el responsable del área. Avísalo y déjalo en «Esperando tu va» con su nombre.
 - Cuando des el «va» o termines algo que espera el de otro, **sube el tablero (`git push`) en ese momento**: la vista 3D de todos lo lee de GitHub.
 - Lo que sale **hacia fuera** (cliente, publicación, envío) necesita el «va» del responsable del área. Si involucra dinero o un contrato, además el de Pic.
