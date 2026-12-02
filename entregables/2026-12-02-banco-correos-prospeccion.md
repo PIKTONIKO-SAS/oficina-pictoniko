@@ -709,7 +709,7 @@ Hola [Nombre]:
 
 Sé que el tiempo de un [cargo] vale. Por eso no te propongo un proyecto grande de entrada.
 
-Empezamos con una sesión de 20 a 30 minutos, sin costo, con un consultor senior. Si después quieres ir más a fondo, existe la Lectura de rumbo ([PRECIO LECTURA: pendiente del va de Pic]): una lectura clara de [marca / visibilidad] y una ruta recomendada. Si seguimos juntos, se descuenta de tu primer contrato. Si no, te quedas con el memo.
+Empezamos con una sesión de 20 a 30 minutos, sin costo, con un consultor senior. Si después quieres ir más a fondo, existe la Lectura de rumbo ([PRECIO LECTURA: pendiente del va de Pic]): una lectura clara de [marca / visibilidad] y una ruta recomendada. Si seguimos juntos, se descuenta de tu primer contrato. Si no, te quedas con tu hoja de rumbo.
 
 ¿Agendamos la sesión? Elige hora aquí: [ENLACE AGENDA]
 
