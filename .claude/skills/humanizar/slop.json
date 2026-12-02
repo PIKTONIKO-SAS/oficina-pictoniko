@@ -1,0 +1,621 @@
+{
+ "version": "1.0-es",
+ "note": "Léxico en español para PICTONIKO. Basado en li-human (MIT del autor original) con palabras, frases y estructuras en español. Se puede editar: si Pic usa una palabra a propósito, quítala de aquí. Las palabras prohibidas de marca.md están incluidas.",
+ "invisible": [
+  {
+   "cp": "U+200B",
+   "name": "ZERO WIDTH SPACE",
+   "action": "delete"
+  },
+  {
+   "cp": "U+200C",
+   "name": "ZERO WIDTH NON-JOINER",
+   "action": "delete"
+  },
+  {
+   "cp": "U+200D",
+   "name": "ZERO WIDTH JOINER",
+   "action": "delete"
+  },
+  {
+   "cp": "U+2060",
+   "name": "WORD JOINER",
+   "action": "delete"
+  },
+  {
+   "cp": "U+FEFF",
+   "name": "ZERO WIDTH NO-BREAK SPACE / BOM",
+   "action": "delete"
+  },
+  {
+   "cp": "U+00AD",
+   "name": "SOFT HYPHEN",
+   "action": "delete"
+  },
+  {
+   "cp": "U+180E",
+   "name": "MONGOLIAN VOWEL SEPARATOR",
+   "action": "delete"
+  },
+  {
+   "cp": "U+061C",
+   "name": "ARABIC LETTER MARK",
+   "action": "delete"
+  },
+  {
+   "cp": "U+200E",
+   "name": "LEFT-TO-RIGHT MARK",
+   "action": "delete"
+  },
+  {
+   "cp": "U+200F",
+   "name": "RIGHT-TO-LEFT MARK",
+   "action": "delete"
+  },
+  {
+   "cp": "U+E0000-U+E007F",
+   "name": "TAG CHARACTERS (invisible ASCII smuggling)",
+   "action": "delete"
+  },
+  {
+   "cp": "U+00A0",
+   "name": "NO-BREAK SPACE",
+   "action": "space"
+  },
+  {
+   "cp": "U+202F",
+   "name": "NARROW NO-BREAK SPACE",
+   "action": "space"
+  },
+  {
+   "cp": "U+2009",
+   "name": "THIN SPACE",
+   "action": "space"
+  },
+  {
+   "cp": "U+2007",
+   "name": "FIGURE SPACE",
+   "action": "space"
+  },
+  {
+   "cp": "U+2003",
+   "name": "EM SPACE",
+   "action": "space"
+  },
+  {
+   "cp": "U+2002",
+   "name": "EN SPACE",
+   "action": "space"
+  }
+ ],
+ "typographic": [
+  {
+   "from": "—",
+   "name": "GUION LARGO (EM DASH)",
+   "to": ", "
+  },
+  {
+   "from": "–",
+   "name": "GUION MEDIO (EN DASH)",
+   "to": "-"
+  },
+  {
+   "from": "‘",
+   "name": "COMILLA SIMPLE CURVA IZQ",
+   "to": "'"
+  },
+  {
+   "from": "’",
+   "name": "COMILLA SIMPLE CURVA DER",
+   "to": "'"
+  },
+  {
+   "from": "“",
+   "name": "COMILLA DOBLE CURVA IZQ",
+   "to": "«"
+  },
+  {
+   "from": "”",
+   "name": "COMILLA DOBLE CURVA DER",
+   "to": "»"
+  },
+  {
+   "from": "…",
+   "name": "PUNTOS SUSPENSIVOS (UN CARÁCTER)",
+   "to": "..."
+  },
+  {
+   "from": "•",
+   "name": "VIÑETA",
+   "to": "-"
+  },
+  {
+   "from": "→",
+   "name": "FLECHA",
+   "to": "->"
+  }
+ ],
+ "words": [
+  {
+   "find": "potenciar",
+   "replace": "mejorar",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "potencia",
+   "replace": "mejora",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "potenciando",
+   "replace": "mejorando",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "sumergirnos",
+   "replace": "entrar",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "sumérgete",
+   "replace": "entra",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "revolucionario",
+   "replace": "nuevo",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "revolucionaria",
+   "replace": "nueva",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "sinergia",
+   "replace": "trabajo conjunto",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "sinergias",
+   "replace": "trabajo conjunto",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "disruptivo",
+   "replace": "distinto",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "disruptiva",
+   "replace": "distinta",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "apalancar",
+   "replace": "usar",
+   "family": "verbos"
+  },
+  {
+   "find": "apalancarse",
+   "replace": "apoyarse",
+   "family": "verbos"
+  },
+  {
+   "find": "maximizar",
+   "replace": "subir",
+   "family": "verbos"
+  },
+  {
+   "find": "fomentar",
+   "replace": "promover",
+   "family": "verbos"
+  },
+  {
+   "find": "empoderar",
+   "replace": "dar herramientas a",
+   "family": "verbos"
+  },
+  {
+   "find": "desbloquear",
+   "replace": "abrir",
+   "family": "verbos"
+  },
+  {
+   "find": "adentrarnos",
+   "replace": "entrar",
+   "family": "verbos"
+  },
+  {
+   "find": "transformador",
+   "replace": "de fondo",
+   "family": "adjetivos"
+  },
+  {
+   "find": "transformadora",
+   "replace": "de fondo",
+   "family": "adjetivos"
+  },
+  {
+   "find": "innovador",
+   "replace": "nuevo",
+   "family": "adjetivos"
+  },
+  {
+   "find": "innovadora",
+   "replace": "nueva",
+   "family": "adjetivos"
+  },
+  {
+   "find": "innovadores",
+   "replace": "nuevos",
+   "family": "adjetivos"
+  },
+  {
+   "find": "robusto",
+   "replace": "sólido",
+   "family": "adjetivos"
+  },
+  {
+   "find": "robusta",
+   "replace": "sólida",
+   "family": "adjetivos"
+  },
+  {
+   "find": "fundamental",
+   "replace": "clave",
+   "family": "adjetivos"
+  },
+  {
+   "find": "crucial",
+   "replace": "clave",
+   "family": "adjetivos"
+  },
+  {
+   "find": "vital",
+   "replace": "clave",
+   "family": "adjetivos"
+  },
+  {
+   "find": "holístico",
+   "replace": "completo",
+   "family": "adjetivos"
+  },
+  {
+   "find": "holística",
+   "replace": "completa",
+   "family": "adjetivos"
+  },
+  {
+   "find": "vibrante",
+   "replace": "viva",
+   "family": "adjetivos"
+  },
+  {
+   "find": "fascinante",
+   "replace": "interesante",
+   "family": "adjetivos"
+  },
+  {
+   "find": "inigualable",
+   "replace": "difícil de copiar",
+   "family": "adjetivos"
+  },
+  {
+   "find": "vanguardista",
+   "replace": "actual",
+   "family": "adjetivos"
+  },
+  {
+   "find": "de vanguardia",
+   "replace": "actual",
+   "family": "adjetivos"
+  },
+  {
+   "find": "sin precedentes",
+   "replace": "nunca visto",
+   "family": "adjetivos"
+  },
+  {
+   "find": "paradigma",
+   "replace": "modelo",
+   "family": "sustantivos"
+  },
+  {
+   "find": "sinfonía",
+   "replace": "mezcla",
+   "family": "sustantivos"
+  },
+  {
+   "find": "tapiz",
+   "replace": "mezcla",
+   "family": "sustantivos"
+  },
+  {
+   "find": "asimismo",
+   "replace": "también",
+   "family": "conectores"
+  },
+  {
+   "find": "no obstante",
+   "replace": "pero",
+   "family": "conectores"
+  },
+  {
+   "find": "por ende",
+   "replace": "por eso",
+   "family": "conectores"
+  },
+  {
+   "find": "en efecto",
+   "replace": "sí",
+   "family": "conectores"
+  },
+  {
+   "find": "cabe destacar que",
+   "replace": "",
+   "family": "conectores"
+  },
+  {
+   "find": "cabe mencionar que",
+   "replace": "",
+   "family": "conectores"
+  },
+  {
+   "find": "es importante destacar que",
+   "replace": "",
+   "family": "conectores"
+  },
+  {
+   "find": "es importante mencionar que",
+   "replace": "",
+   "family": "conectores"
+  },
+  {
+   "find": "vale la pena destacar que",
+   "replace": "",
+   "family": "conectores"
+  },
+  {
+   "find": "sin duda",
+   "replace": "",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "sin lugar a dudas",
+   "replace": "",
+   "family": "conectores"
+  }
+ ],
+ "phrases": [
+  {
+   "find": "en el vertiginoso mundo de",
+   "replace": "en",
+   "family": "prohibidas-marca"
+  },
+  {
+   "find": "en el mundo actual",
+   "replace": "hoy",
+   "family": "aperturas"
+  },
+  {
+   "find": "en la era digital",
+   "replace": "hoy",
+   "family": "aperturas"
+  },
+  {
+   "find": "en un mundo cada vez más",
+   "replace": "hoy, en un mercado más",
+   "family": "aperturas"
+  },
+  {
+   "find": "en el dinámico mundo de",
+   "replace": "en",
+   "family": "aperturas"
+  },
+  {
+   "find": "en el competitivo mundo de",
+   "replace": "en",
+   "family": "aperturas"
+  },
+  {
+   "find": "en constante evolución",
+   "replace": "que cambia rápido",
+   "family": "aperturas"
+  },
+  {
+   "find": "hoy más que nunca",
+   "replace": "hoy",
+   "family": "aperturas"
+  },
+  {
+   "find": "espero que este correo te encuentre bien",
+   "replace": "",
+   "family": "correo"
+  },
+  {
+   "find": "espero que te encuentres muy bien",
+   "replace": "",
+   "family": "correo"
+  },
+  {
+   "find": "espero que estés muy bien",
+   "replace": "",
+   "family": "correo"
+  },
+  {
+   "find": "me pongo en contacto contigo para",
+   "replace": "te escribo para",
+   "family": "correo"
+  },
+  {
+   "find": "me permito escribirte",
+   "replace": "te escribo",
+   "family": "correo"
+  },
+  {
+   "find": "quedo atento a tus comentarios",
+   "replace": "",
+   "family": "correo"
+  },
+  {
+   "find": "quedo atenta a tus comentarios",
+   "replace": "",
+   "family": "correo"
+  },
+  {
+   "find": "no dudes en contactarme",
+   "replace": "respóndeme este correo",
+   "family": "correo"
+  },
+  {
+   "find": "no dudes en escribirme",
+   "replace": "respóndeme este correo",
+   "family": "correo"
+  },
+  {
+   "find": "llevar tu marca al siguiente nivel",
+   "replace": "hacer crecer tu marca",
+   "family": "cliches"
+  },
+  {
+   "find": "al siguiente nivel",
+   "replace": "más lejos",
+   "family": "cliches"
+  },
+  {
+   "find": "marcar la diferencia",
+   "replace": "notarse",
+   "family": "cliches"
+  },
+  {
+   "find": "soluciones a la medida",
+   "replace": "trabajo hecho para tu caso",
+   "family": "cliches"
+  },
+  {
+   "find": "soluciones integrales",
+   "replace": "soluciones completas",
+   "family": "cliches"
+  },
+  {
+   "find": "valor agregado",
+   "replace": "lo que ganas",
+   "family": "cliches"
+  },
+  {
+   "find": "juega un papel crucial",
+   "replace": "pesa",
+   "family": "cliches"
+  },
+  {
+   "find": "juega un papel fundamental",
+   "replace": "pesa",
+   "family": "cliches"
+  },
+  {
+   "find": "desempeña un papel clave",
+   "replace": "pesa",
+   "family": "cliches"
+  },
+  {
+   "find": "un antes y un después",
+   "replace": "un cambio",
+   "family": "cliches"
+  },
+  {
+   "find": "es un testimonio de",
+   "replace": "muestra",
+   "family": "cliches"
+  },
+  {
+   "find": "en resumen",
+   "replace": "",
+   "family": "cierres"
+  },
+  {
+   "find": "en conclusión",
+   "replace": "",
+   "family": "cierres"
+  },
+  {
+   "find": "para concluir",
+   "replace": "",
+   "family": "cierres"
+  }
+ ],
+ "structures": [
+  {
+   "id": "no-es-solo",
+   "regex": "(?i)\\bno (?:es|se trata) (?:solo|sólo|solamente|únicamente) [^.!?\\n]{2,60}[,.;] (?:es|se trata de)\\b",
+   "name": "«No es solo X, es Y»",
+   "fix": "Di lo único que quieres decir. Borra la mitad del montaje."
+  },
+  {
+   "id": "no-solo-sino",
+   "regex": "(?i)\\bno (?:solo|sólo) [^.!?\\n]{2,80}\\bsino (?:también|que)\\b",
+   "name": "«No solo X sino también Y»",
+   "fix": "Parte en dos frases o quita la mitad débil."
+  },
+  {
+   "id": "no-se-trata",
+   "regex": "(?i)\\bno se trata de [^.!?\\n]{2,60}[.!] se trata de\\b",
+   "name": "«No se trata de X. Se trata de Y.»",
+   "fix": "Empieza por Y. El giro delata."
+  },
+  {
+   "id": "el-resultado",
+   "regex": "(?i)^\\s*¿?(?:el resultado|lo mejor|la clave|el secreto|lo interesante)\\?\\s*$",
+   "name": "Pregunta suelta de una línea («¿El resultado?»)",
+   "fix": "Di el resultado directo, sin la pausa dramática."
+  },
+  {
+   "id": "te-suena",
+   "regex": "(?i)¿(?:te suena|te ha pasado|te identificas)\\?",
+   "name": "«¿Te suena?» de manual",
+   "fix": "Nombra el problema concreto del lector en vez de preguntarle."
+  },
+  {
+   "id": "triada",
+   "regex": "(?i)\\b\\w+, \\w+ y \\w+\\.",
+   "name": "Tríada de tres palabras",
+   "fix": "Deja una o dos. Las tres en fila suenan a plantilla."
+  },
+  {
+   "id": "emoji-cohete",
+   "regex": "[\\U0001F680\\U0001F525\\U0001F4A1\\u2728\\U0001F3AF]",
+   "name": "Emoji de cohete, fuego, bombillo, brillo o diana",
+   "fix": "Quítalo. En correo a directivos resta."
+  },
+  {
+   "id": "muro-hashtags",
+   "regex": "(?:#\\w+[ \\t]*){5,}",
+   "name": "Muro de hashtags",
+   "fix": "Tres como máximo, y en correo ninguno."
+  },
+  {
+   "id": "como-ia",
+   "regex": "(?i)\\bcomo (?:una )?(?:ia|inteligencia artificial|modelo de lenguaje)\\b",
+   "name": "«Como IA…»",
+   "fix": "Bórralo."
+  },
+  {
+   "id": "en-resumen",
+   "regex": "(?i)^\\s*(?:en resumen|en conclusión|para concluir|en definitiva)\\b",
+   "name": "Cierre de redacción escolar",
+   "fix": "Termina con la acción que quieres, no con un resumen."
+  },
+  {
+   "id": "cebo",
+   "regex": "(?i)(?:¿qué opinas\\?|¿estás de acuerdo\\?|¿quién más\\b)\\s*$",
+   "name": "Cebo de interacción",
+   "fix": "Cierra con una pregunta concreta sobre su negocio o una propuesta de fecha."
+  },
+  {
+   "id": "imaginate",
+   "regex": "(?i)^\\s*(?:imagina|imagínate)\\b",
+   "name": "Arranque «Imagina…»",
+   "fix": "Empieza por un hecho del prospecto."
+  }
+ ]
+}
