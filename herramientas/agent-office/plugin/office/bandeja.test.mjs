@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { itemId } from './pendientes.mjs';
 import {
-  Bandeja, puedeAprobar, mensajePermiso, validarRuta, tipoArchivo, validarSolicitud, sanearNombre, TIPOS_PERMITIDOS, generarClave, hashClave, verificarClave, pidioDe, personaDe,
+  Bandeja, puedeAprobar, mensajePermiso, validarRuta, tipoArchivo, validarSolicitud, sanearNombre, TIPOS_PERMITIDOS, generarClave, hashClave, verificarClave, pidioDe, personaDe, puedeReabrir, buscarItem,
 } from './bandeja-core.mjs';
 
 test('itemId: estable y sin tildes/mayúsculas/espacios', () => {
@@ -250,4 +250,56 @@ test('entregables privados: fecha, sin duplicar, sufijo, aviso y listado', () =>
   assert.equal(b.buscarPrivado('../bandeja.json'), null);
   assert.equal(b.buscarPrivado('noexiste.pdf'), null);
   assert.equal(new Bandeja(dir).listaPrivados().length, 3);
+});
+
+test('buscarItem: id, fragmento único, ninguno y ambiguo (sin tildes)', () => {
+  const items = [
+    { id: 'aaaaaaaaaa', encargo: 'Plan de prospección y base de correos' },
+    { id: 'bbbbbbbbbb', encargo: 'Banco de correos de prospección' },
+    { id: 'cccccccccc', encargo: 'Skill «humanizar» en español' },
+  ];
+  assert.equal(buscarItem(items, 'bbbbbbbbbb').item.id, 'bbbbbbbbbb');
+  assert.equal(buscarItem(items, 'HUMANIZAR').item.id, 'cccccccccc');
+  assert.equal(buscarItem(items, 'espanol').item.id, 'cccccccccc');
+  assert.equal(buscarItem(items, 'banco').item.id, 'bbbbbbbbbb');
+  assert.deepEqual(buscarItem(items, 'prospeccion').candidatos.map((i) => i.id), ['aaaaaaaaaa', 'bbbbbbbbbb']);
+  assert.equal(buscarItem(items, 'zzz').ninguno, true);
+  assert.equal(buscarItem(items, '  ').vacio, true);
+});
+
+test('permisos de decision y reabrir', () => {
+  const solo = { responsables: ['Pic'] };
+  assert.equal(puedeAprobar('Paola', solo), false); // va/cambios: 403 en la ruta
+  assert.equal(puedeReabrir('Paola', solo, []), false);
+  assert.equal(puedeReabrir('Pic', solo, []), true);
+  assert.equal(puedeReabrir('Elkin', ITEM, []), false);
+  assert.equal(puedeReabrir('Elkin', ITEM, [{ decision: 'cambios', por: 'Elkin' }]), true); // quien pidió los cambios
+  assert.equal(puedeReabrir('Paola', ITEM, []), true); // responsable
+});
+
+test('decision desde el chat: estado, aplicada, aviso y reabrir', () => {
+  const { b, avisos } = nueva();
+  b.registrarVa('Paola', ITEM, 'cambios', 'cambiar tipografía', { origen: 'chat', aplicada: true });
+  let e = b.enriquecer(ITEM, 'Pic');
+  assert.equal(e.estado, 'cambios');
+  assert.equal(e.aprobaciones[0].origen, 'chat');
+  assert.equal(b.textoSesion('Pic'), ''); // aplicada: no vuelve como novedad
+  assert.match(avisos[0].texto, /\(desde el chat\)$/);
+  b.registrarVa('Paola', ITEM, 'reabrir', '', { origen: 'chat', aplicada: true });
+  e = b.enriquecer(ITEM, 'Pic');
+  assert.equal(e.estado, 'pendiente');
+  assert.equal(avisos[1].tipo, 'reabierto');
+  assert.match(avisos[1].texto, /volvió a poner «Estrategia creativa» esperando el va \(desde el chat\)/);
+  assert.equal(b.textoSesion('Pic'), '');
+  // vaPic: solo cuenta la ronda actual
+  b.registrarVa('Paola', ITEM, 'va', '', { origen: 'chat', aplicada: true });
+  e = b.enriquecer(ITEM, 'Pic');
+  assert.equal(e.estado, 'va'); assert.equal(e.vaPic, false);
+  b.registrarVa('Pic', ITEM, 'va', '', { origen: 'chat', aplicada: true });
+  assert.equal(b.enriquecer(ITEM, 'Pic').vaPic, true);
+  b.registrarVa('Pic', ITEM, 'reabrir', '', { aplicada: true });
+  assert.equal(b.enriquecer(ITEM, 'Pic').vaPic, false);
+  // los de En curso no se aprueban
+  const ec = b.enriquecer({ ...ITEM, id: 'dddddddddd', seccion: 'en-curso' }, 'Pic');
+  assert.deepEqual([ec.estado, ec.puedoAprobar], ['en-curso', false]);
 });

@@ -68,6 +68,22 @@ export function mensajePermiso(item) {
   return r.length ? `Solo pueden dar el va: ${r.join(', ')} o Pic` : 'Solo puede dar el va: Pic';
 }
 
+// «Reabrir» (el entregable rehecho vuelve a esperar el va): responsables, Pic o quien pidió los cambios.
+export const puedeReabrir = (persona, item, aprobaciones = []) =>
+  puedeAprobar(persona, item) || aprobaciones.some((a) => a.decision === 'cambios' && a.por === persona);
+
+// Busca un pendiente por id exacto o por fragmento del encargo (sin tildes ni mayúsculas).
+// -> {item} | {ninguno:true} | {candidatos:[items]} | {vacio:true}
+export function buscarItem(items, q) {
+  const t = sinTildes(q);
+  if (!t) return { vacio: true };
+  const porId = items.find((i) => i.id === String(q).trim());
+  if (porId) return { item: porId };
+  const c = items.filter((i) => sinTildes(i.encargo).includes(t));
+  if (c.length === 1) return { item: c[0] };
+  return c.length ? { candidatos: c } : { ninguno: true };
+}
+
 // ---------- Tipos permitidos, nombres y validación de ruta de /archivo ----------
 export const MAX_ARCHIVO = 25 * 1024 * 1024;
 const IMG = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
@@ -244,25 +260,36 @@ export class Bandeja {
 
   // --- pendientes enriquecidos ---
   aprobacionesDe(id) { return this.b.aprobaciones.filter((a) => a.itemId === id); }
+  // Estado por la última decisión: va -> va, cambios -> cambios, reabrir -> pendiente.
   enriquecer(item, persona) {
-    const ap = this.aprobacionesDe(item.id).map((a) => ({ por: a.por, decision: a.decision, comentario: a.comentario || '', en: a.en }));
+    if (item.seccion === 'en-curso') return { ...item, aprobaciones: [], estado: 'en-curso', puedoAprobar: false, vaPic: false };
+    const ap = this.aprobacionesDe(item.id).map((a) => ({ por: a.por, decision: a.decision, comentario: a.comentario || '', en: a.en, ...(a.origen ? { origen: a.origen } : {}) }));
+    const ult = ap.length ? ap[ap.length - 1].decision : 'pendiente';
+    // ¿Pic ya dio su va en la ronda actual (desde el último reabrir/cambios)?
+    let vaPic = false;
+    for (let i = ap.length - 1; i >= 0 && !['reabrir', 'cambios'].includes(ap[i].decision); i--) if (ap[i].decision === 'va' && ap[i].por === 'Pic') vaPic = true;
     return {
-      ...item, aprobaciones: ap, estado: ap.length ? ap[ap.length - 1].decision : 'pendiente',
+      ...item, aprobaciones: ap, estado: ult === 'reabrir' ? 'pendiente' : ult, vaPic,
       puedoAprobar: puedeAprobar(persona, item),
     };
   }
-  registrarVa(persona, item, decision, comentario) {
+  // opts: {origen:'chat', aplicada:true} cuando la decisión sale de una sesión que ya la está ejecutando.
+  registrarVa(persona, item, decision, comentario, opts = {}) {
     const reg = {
       id: nid(), itemId: item.id, encargo: item.encargo, decision, comentario: comentario || '', por: persona,
-      en: new Date().toISOString(), aplicada: false,
+      en: new Date().toISOString(), aplicada: !!opts.aplicada,
       responsables: item.responsables || [], pidio: pidioDe(item.pidio),
     };
+    if (opts.origen) reg.origen = opts.origen;
     this.b.aprobaciones.push(reg);
     if (this.b.aprobaciones.length > 2000) this.b.aprobaciones.splice(0, this.b.aprobaciones.length - 2000);
     const resumen = una(item.encargo, 120);
-    const texto = decision === 'va' ? `${persona} dio el va a «${resumen}»` : `${persona} pidió cambios en «${resumen}»`;
+    const desde = opts.origen === 'chat' ? ' (desde el chat)' : '';
+    const texto = decision === 'va' ? `${persona} dio el va a «${resumen}»${desde}`
+      : decision === 'reabrir' ? `${persona} volvió a poner «${resumen}» esperando el va${desde}`
+        : `${persona} pidió cambios en «${resumen}»${desde}`;
     const para = conPic([...reg.pidio, ...reg.responsables]).filter((p) => p !== persona);
-    this.avisar(decision, texto, persona, para, { itemId: item.id, aprobacionId: reg.id });
+    this.avisar(decision === 'reabrir' ? 'reabierto' : decision, texto, persona, para, { itemId: item.id, aprobacionId: reg.id });
     this.onCambio();
     return reg;
   }
@@ -433,7 +460,7 @@ export class Bandeja {
     const lineas = [];
     const es = (arr, p) => persona === 'Pic' || (arr || []).includes(persona);
     for (const a of this.b.aprobaciones) {
-      if (a.aplicada || !(es(a.responsables) || (a.pidio || []).includes(persona))) continue;
+      if (a.aplicada || a.decision === 'reabrir' || !(es(a.responsables) || (a.pidio || []).includes(persona))) continue;
       const enc = una(a.encargo, 160);
       if (a.decision === 'va') {
         lineas.push(`VA dado por ${a.por} (${fechaCorta(a.en)}) a «${enc}» [ap:${a.id}]. Haz lo que esperaba este va, mueve la fila del tablero a Hecho (o al siguiente paso), sube los cambios y marca: ${BANDEJA_CLI} aplicada ${a.id}`);

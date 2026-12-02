@@ -23,12 +23,13 @@ const splitRow = (line) => {
   return s.split(/(?<!\\)\|/).map((c) => clean(c.replace(/\\\|/g, '|')));
 };
 
-// Función pura: texto de tablero.md -> lista de encargos en «Esperando tu «va»».
-export function parsePendientes(md) {
+// Lee las filas de una tabla markdown bajo el encabezado `## ...` que cumpla `reTitulo`.
+// -> [{ get(nombreColumnaPrefijo) }] ; vacío si no hay sección.
+function filasDeSeccion(md, reTitulo) {
   const lines = String(md || '').replace(/\r/g, '').split('\n');
-  const start = lines.findIndex((l) => /^##\s+Esperando tu\s+[«"“]?va[»"”]?/i.test(l));
+  const start = lines.findIndex((l) => reTitulo.test(l));
   if (start < 0) return [];
-  const items = [];
+  const filas = [];
   let cols = null;
   for (let i = start + 1; i < lines.length; i++) {
     const l = lines[i];
@@ -37,10 +38,18 @@ export function parsePendientes(md) {
     const cells = splitRow(l);
     if (cells.every((c) => /^:?-{2,}:?$/.test(c) || c === '')) continue; // separador
     if (!cols) { cols = cells.map(norm); continue; } // cabecera
-    const get = (name) => {
+    filas.push((name) => {
       const k = cols.findIndex((c) => c.startsWith(name));
       return k >= 0 ? cells[k] || '' : '';
-    };
+    });
+  }
+  return filas;
+}
+
+// Función pura: texto de tablero.md -> lista de encargos en «Esperando tu «va»».
+export function parsePendientes(md) {
+  const items = [];
+  for (const get of filasDeSeccion(md, /^##\s+Esperando tu\s+[«"“]?va[»"”]?/i)) {
     const encargo = get('encargo');
     if (!encargo) continue;
     items.push({
@@ -48,6 +57,19 @@ export function parsePendientes(md) {
       responsables: detectarResponsables(get('responsable')),
       empleado: get('empleado'), entregable: get('entregable'),
     });
+  }
+  return items;
+}
+
+// Función pura: texto de tablero.md -> lista de encargos de «En curso» (Fecha, Encargo, Empleado, Nota).
+export function parseEnCurso(md) {
+  const items = [];
+  for (const get of filasDeSeccion(md, /^##\s+En curso\b/i)) {
+    const encargo = get('encargo');
+    if (!encargo) continue;
+    const empleado = get('empleado');
+    const nota = get('nota');
+    items.push({ fecha: get('fecha'), encargo, empleado, nota, responsables: detectarResponsables(`${empleado} ${nota}`) });
   }
   return items;
 }
@@ -86,7 +108,11 @@ export async function getPendientes(project) {
   if (!pending) {
     pending = leer(project)
       .then(({ fuente, md }) => {
-        const data = { actualizado: new Date().toISOString(), fuente, items: parsePendientes(md).map((it) => ({ ...it, id: itemId(it.fecha, it.encargo) })) };
+        const data = {
+          actualizado: new Date().toISOString(), fuente,
+          items: parsePendientes(md).map((it) => ({ ...it, id: itemId(it.fecha, it.encargo), seccion: 'esperando' })),
+          enCurso: parseEnCurso(md).map((it) => ({ ...it, id: itemId(it.fecha, it.encargo), seccion: 'en-curso' })),
+        };
         cache = { t: Date.now(), data };
         return data;
       })

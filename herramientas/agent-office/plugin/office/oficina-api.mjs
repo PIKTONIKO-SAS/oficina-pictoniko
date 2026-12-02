@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { getPendientes, getEntregables, refrescar, run, PERSONAS } from './pendientes.mjs';
 import {
-  Bandeja, dataDir, personaDe, puedeAprobar, mensajePermiso, validarRuta, tipoArchivo, validarSolicitud,
+  Bandeja, dataDir, personaDe, puedeAprobar, puedeReabrir, buscarItem, mensajePermiso, validarRuta, tipoArchivo, validarSolicitud,
   sanearNombre, MAX_ARCHIVO, CARPETA_PRIVADA,
 } from './bandeja-core.mjs';
 
@@ -164,7 +164,7 @@ export function crearApi({ project, broadcast }) {
       try {
         const d = await getPendientes(project);
         const persona = quien(req);
-        json(res, 200, { ...d, items: d.items.map((it) => bandeja.enriquecer(it, persona)) });
+        json(res, 200, { ...d, items: [...d.items, ...(d.enCurso || [])].map((it) => bandeja.enriquecer(it, persona)) });
       } catch { err(res, 500, 'no se pudo leer tablero.md'); }
     });
 
@@ -269,6 +269,29 @@ export function crearApi({ project, broadcast }) {
       if (!['aplicada', 'tomada'].includes(b.tipo) || typeof b.id !== 'string') return err(res, 400, 'Datos inválidos');
       if (!bandeja.marcar(b.tipo, b.id, cleanUser(b.user))) return err(res, 404, 'No existe ese id');
       json(res, 200, { ok: true });
+    });
+    // va / cambios / reabrir dado en el CHAT de una sesión: `item` = id exacto o fragmento del encargo.
+    if (m === 'POST' && p === '/bandeja/decision') return guard(async () => {
+      const b = await leerPost(req, res, { navegador: false }); if (!b) return;
+      const persona = personaDe(cleanUser(b.user));
+      if (!persona) return err(res, 400, 'user inválido');
+      if (typeof b.item !== 'string' || !b.item.trim() || b.item.length > 300 || !['va', 'cambios', 'reabrir'].includes(b.decision)) return err(res, 400, 'Datos inválidos');
+      const comentario = b.comentario == null ? '' : b.comentario;
+      if (typeof comentario !== 'string' || comentario.length > 1000) return err(res, 400, 'Comentario inválido (máx 1000 caracteres)');
+      if (b.decision === 'cambios' && !comentario.trim()) return err(res, 400, 'Explica qué cambios pides');
+      let d;
+      try { d = await getPendientes(project); } catch { return err(res, 500, 'no se pudo leer tablero.md'); }
+      const lista = (arr) => arr.map((i) => ({ id: i.id, encargo: i.encargo }));
+      const r = buscarItem(d.items, b.item);
+      if (r.ninguno) return json(res, 404, { error: 'Ningún encargo esperando el va coincide', pendientes: lista(d.items) });
+      if (r.candidatos) return json(res, 409, { error: 'Varios encargos coinciden; usa el id', candidatos: lista(r.candidatos) });
+      const item = r.item;
+      if (b.decision === 'reabrir') {
+        if (!puedeReabrir(persona, item, bandeja.aprobacionesDe(item.id))) return err(res, 403, mensajePermiso(item));
+        if (bandeja.enriquecer(item, persona).estado === 'pendiente') return err(res, 409, 'Ese encargo ya está esperando el va');
+      } else if (!puedeAprobar(persona, item)) return err(res, 403, mensajePermiso(item));
+      bandeja.registrarVa(persona, item, b.decision, comentario.trim(), { origen: 'chat', aplicada: true });
+      json(res, 200, bandeja.enriquecer(item, persona));
     });
     return false;
   }

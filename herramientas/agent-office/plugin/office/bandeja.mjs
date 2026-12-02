@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 // PICTONIKO: bandeja de la oficina 3D para las sesiones de Claude.
 //   node bandeja.mjs ver                          novedades para AGENT_OFFICE_USER
-//   node bandeja.mjs aplicada <id>                marca un «va»/cambios como hecho
+//   node bandeja.mjs pendientes                   lista «id · estado · encargo» de lo que espera el va
+//   node bandeja.mjs va "<id o parte del encargo>"                      registra el va dado en el chat
+//   node bandeja.mjs cambios "<id o parte del encargo>" "<comentario>"  registra cambios pedidos en el chat
+//   node bandeja.mjs reabrir "<id o parte del encargo>"                 el entregable rehecho vuelve a esperar el va
+//   node bandeja.mjs aplicada <id>              marca un «va»/cambios como hecho
 //   node bandeja.mjs tomada <id>                  marca una solicitud como convertida en ficha
 //   node bandeja.mjs adjuntos <solId> [carpeta]   baja los adjuntos de una solicitud (por defecto a <repo>/privado/adjuntos/<solId>/)
 //   node bandeja.mjs subir <archivo> [--encargo "texto"]   sube un entregable privado (confidencial) a la oficina
@@ -12,7 +16,9 @@ import { REMOTE, TOKEN, OFFICE_USER, findServer } from './net.mjs';
 const args = process.argv.slice(2);
 const cmd = args[0];
 const salir = (m, c = 1) => { (c ? console.error : console.log)(m); process.exit(c); };
-const USO = 'Uso: node bandeja.mjs ver | aplicada <id> | tomada <id> | adjuntos <solId> [carpeta] | subir <archivo> [--encargo "texto"]';
+const USO = 'Uso: node bandeja.mjs ver | pendientes | va "<id o parte del encargo>" | cambios "<id o parte>" "<comentario>" | reabrir "<id o parte>" | aplicada <id> | tomada <id> | adjuntos <solId> [carpeta] | subir <archivo> [--encargo "texto"]';
+const DECISIONES = ['va', 'cambios', 'reabrir'];
+const corto = (t, n = 110) => { const x = String(t || '').replace(/\s+/g, ' ').trim(); return x.length > n ? `${x.slice(0, n - 1)}…` : x; };
 const MAX = 25 * 1024 * 1024;
 
 async function base() {
@@ -30,8 +36,9 @@ for (let i = 1; i < args.length; i++) {
 }
 const id = pos[0];
 
-if (!['ver', 'aplicada', 'tomada', 'adjuntos', 'subir'].includes(cmd) || (cmd !== 'ver' && !id)) salir(USO);
-if (cmd !== 'adjuntos' && !OFFICE_USER) salir('Falta AGENT_OFFICE_USER (quién eres). Está en .claude/settings.local.json.');
+if (!['ver', 'pendientes', 'aplicada', 'tomada', 'adjuntos', 'subir', ...DECISIONES].includes(cmd) || (!['ver', 'pendientes'].includes(cmd) && !id)) salir(USO);
+if (cmd === 'cambios' && !pos[1]) salir('Falta el comentario: cambios "<id o parte del encargo>" "<qué hay que cambiar>"');
+if (cmd !== 'adjuntos' && cmd !== 'pendientes' && !OFFICE_USER) salir('Falta AGENT_OFFICE_USER (quién eres). Está en .claude/settings.local.json.');
 const b = await base();
 if (!b) salir('La oficina 3D no está encendida; no se pudo consultar la bandeja.');
 
@@ -41,6 +48,27 @@ try {
     if (!r.ok) salir(`El servidor respondió ${r.status}`);
     const t = (await r.text()).trim();
     salir(t || 'Sin novedades.', 0);
+  } else if (cmd === 'pendientes') {
+    const r = await fetch(`${b.url}/pendientes`, { headers: b.headers, signal: AbortSignal.timeout(10_000) });
+    if (!r.ok) salir(`El servidor respondió ${r.status}`);
+    const lista = ((await r.json()).items || []).filter((i) => i.seccion === 'esperando');
+    salir(lista.length ? lista.map((i) => `${i.id} · ${i.estado} · ${corto(i.encargo)}`).join('\n') : 'Nada esperando el va.', 0);
+  } else if (DECISIONES.includes(cmd)) {
+    const body = { user: OFFICE_USER, item: id, decision: cmd };
+    if (cmd === 'cambios') body.comentario = pos.slice(1).join(' ');
+    const r = await fetch(`${b.url}/bandeja/decision`, {
+      method: 'POST', headers: { 'content-type': 'application/json', ...b.headers },
+      body: JSON.stringify(body), signal: AbortSignal.timeout(10_000),
+    });
+    const j = await r.json().catch(() => ({}));
+    const cands = j.candidatos || j.pendientes;
+    if (r.status === 404 || r.status === 409) {
+      const lista = (cands || []).map((i) => `${i.id} · ${corto(i.encargo)}`).join('\n');
+      salir(`${j.error || `El servidor respondió ${r.status}`}.${lista ? `\nElige el id:\n${lista}` : ''}`);
+    }
+    if (!r.ok) salir(`No se pudo registrar: ${j.error || `el servidor respondió ${r.status}`}`);
+    const txt = { va: 'Va registrado', cambios: 'Cambios registrados', reabrir: 'Vuelve a esperar el va' }[cmd];
+    salir(`${txt} (${j.id}): ${corto(j.encargo, 80)}. Estado: ${j.estado}.`, 0);
   } else if (cmd === 'adjuntos') {
     if (!/^[0-9a-f]{10}$/.test(id)) salir('El id de la solicitud no es válido (son 10 letras/números, p. ej. a1b2c3d4e5).');
     const rs = await fetch(`${b.url}/solicitudes`, { headers: b.headers, signal: AbortSignal.timeout(8000) });
