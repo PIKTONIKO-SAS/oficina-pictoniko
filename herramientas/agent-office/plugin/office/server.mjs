@@ -16,6 +16,7 @@ import { PORTS, probe, writeState, clearState } from './net.mjs';
 import { startDocker } from './watch-docker.mjs';
 import { startFiles } from './watch-files.mjs';
 import { computeTeam, signature } from './team.mjs';
+import { getPendientes } from './pendientes.mjs';
 
 const project = process.env.AGENT_OFFICE_PROJECT || process.cwd();
 const config = loadConfig(project); // o'zgarganda joyida yangilanadi
@@ -168,6 +169,14 @@ function handler(req, res) {
 
   if (req.url === '/team') {
     res.writeHead(200, { ...CORS, 'content-type': 'application/json' }).end(JSON.stringify({ team, project: path.basename(project), severity: settingsFrom(config) }));
+    return;
+  }
+
+  // PICTONIKO: encargos que esperan el «va» (solo lectura, desde tablero.md)
+  if (req.method === 'GET' && new URL(req.url, 'http://x').pathname === '/pendientes') {
+    getPendientes(project)
+      .then((d) => res.writeHead(200, { ...CORS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }).end(JSON.stringify(d)))
+      .catch(() => res.writeHead(500, { ...CORS, 'content-type': 'application/json' }).end(JSON.stringify({ error: 'no se pudo leer tablero.md' })));
     return;
   }
 
