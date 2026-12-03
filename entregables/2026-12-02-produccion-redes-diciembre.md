@@ -15,6 +15,33 @@ Parte de: [[2026-12-01-estrategia-creativa-redes]] (va de Paola, 2 dic) · Notas
 | + | Kit de plantillas (Frame, Caso, Crudo, Portada de capítulo, carrusel LinkedIn, historias, 5 destacadas, portada de LinkedIn) | `PICTONIKO-kit-plantillas-redes.ai` | Listo para revisar |
 | + | Maqueta del feed (perfil de Instagram al 23 dic y mes de LinkedIn) | `maqueta/` | Listo |
 
+## Versión 2 (3 dic): rediseño según el moodboard de Paola
+
+Paola pidió ser fiel a sus 8 referentes. Los assets quedan como base (Sora, Montserrat, logotipo, coral). El coral reemplaza el rojo y el naranja de los referentes.
+
+| Pieza | Referente | Qué se hizo |
+|---|---|---|
+| IG1 | 1 | Retrato B/N con barrido y grano; titular grande centrado + frase fina coral |
+| IG2 | 8 | Logotipo en relieve + órbita de neón coral |
+| IG3 | 3 | Persona recortada sobre coral, encima de «MARCAS» gigante |
+| IG4 | 4 | Arquitectura B/N, «MARCA» en contorno, «ELEGIDA.» con banner coral que sale de la letra; interiores desenfocados con números en contorno |
+| IG5 | 5 | Degradé de luz coral, texto limpio en grafito |
+| IG6 | 7 | Persona trabajando con luz coral; «DETRÁS» gigante detrás de la persona |
+| IG7 | 6 | Textura abstracta coral + banners de vidrio |
+| IG8, LI1, LI4 | 8 | Neón coral sobre el concreto (órbita, flecha, barras, globo, diana, recorrido) |
+| IG9, LI4B | 2 | Portada de revista: cabezote gigante, foto B/N desenfocada, textos al borde |
+| IG10 | 7 | Lámpara llevada a coral, titular arriba |
+| LI2 | 5 | Arquitectura clara, texto grafito, números en contorno |
+| LI3 | 3 | Persona con lupa encima de «SEO» gigante |
+| LI5 | 6 | Puntos teñidos coral + vidrio oscuro con las 3 preguntas |
+| LI6, LI7 | 1 y 7 | Retrato y lectura en B/N con luz coral |
+
+- **Fotos:** libres de Unsplash, tratadas en Photoshop. Lista y licencia en `recursos/fotos/CREDITOS.md`. Recortes de persona con «Quitar fondo» de Adobe.
+- **Cambio de regla:** la estrategia decía «nunca foto de banco». Con esta dirección se usan fotos libres siempre tratadas (B/N, grano, coral). La press de estrategia ya lo dice así.
+- **Archivos:** `PICTONIKO-redes-diciembre-2026.ai` es la v2 (scripts `ps-fotos.jsx` y `build2.jsx`). La v1 tipográfica quedó en `versiones/v1-tipografica/`.
+- **Rehechos:** exportes de Instagram y LinkedIn, maqueta del feed y las dos press.
+- **No rehechos:** el kit de plantillas y el After Effects siguen con la línea v1.
+
 ## Cómo está armado
 
 - **Illustrator:** cada pieza es una capa («Instagram 4 · Carrusel · Estudio»…). Cada lámina es una mesa de trabajo (`IG4_03`). Cada lámina es un grupo recortado con: fondo (concreto o grafito enlazado desde `recursos/`), órbita y punto coral, etiqueta, texto, logotipo y contador. La capa «Notas de producción» está oculta y no se exporta.
