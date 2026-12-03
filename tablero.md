@@ -8,7 +8,6 @@ Cada fila lleva **Pidió** (quién lo encargó) y **Responsable del «va»** (Pi
 | Fecha | Encargo | Pidió | Responsable del «va» | Empleado | Entregable |
 |---|---|---|---|---|---|
 | 2026-12-01 | Plan de prospección y base de correos con Clay / Composio | Pic | Pic | Jefe + comercial-inteligencia | `entregables/2026-12-01-prospeccion-email.md` |
-| 2026-12-01 | Estrategia creativa de redes (LinkedIn + Instagram), v3 consolidada: líneas, objetivos, parrilla de diciembre, copy, lineamientos gráficos. 2 dic: ajustes de Paola aplicados (concepto universo, «Universo Pictoniko», Consultoría de marca, lista de 30 artes). 3 dic: gravedad como idea de fondo, metodología observar-entender-decidir, líneas «Sin humo», «Universo Pictoniko», «Taller abierto», «Puerta abierta»; recursos del .ai revisados | Paola | Paola (creativo) + Pic (contenido propio) | Jefe + paola + revisor | `entregables/2026-12-01-estrategia-creativa-redes.md` |
 | 2026-12-02 | Consultoría de entrada paga y abonable («Lectura de rumbo»): veredicto, escalera, oferta, abono, precio | Pic | Pic | elkin + revisor + juan-fernando | `privado/entregables/2026-12-02-consultoria-de-entrada.md` (lleva precios: no se sube). Decidido: sesión gratuita y Lectura conviven. Falta: cifra final y vigencia del abono |
 | 2026-12-02 | Banco de correos de prospección (28 plantillas: marcas por disparador y sector, agencias white label, secuencias) | Pic | Pic | redactor + revisor + juan-fernando | `entregables/2026-12-02-banco-correos-prospeccion.md` |
 | 2026-12-02 | Estructura del brochure white label (versión larga 18 p. y corta 8 p.) + dirección creativa | Pic | Pic + Paola | whitelabel-cuenta + paola + revisor | `entregables/2026-12-02-brochure-whitelabel-estructura.md` + `entregables/2026-12-02-brochure-whitelabel-direccion-paola.md` |
@@ -18,6 +17,7 @@ Cada fila lleva **Pidió** (quién lo encargó) y **Responsable del «va»** (Pi
 
 | Fecha | Encargo | Empleado | Nota |
 |---|---|---|---|
+| 2026-12-02 | Producción de redes de diciembre: press de estrategia, press de parrilla, Illustrator con todas las piezas + exportes, After Effects de reels, kit de plantillas, maqueta del feed (Pidió: Paola · va: Paola + Pic en el texto) | Jefe + estudio-diseno | Archivos en OneDrive `PICTONIKO/REDES/2026-12/` (no van al repo) |
 
 ## En cola
 
@@ -30,5 +30,6 @@ Cada fila lleva **Pidió** (quién lo encargó) y **Responsable del «va»** (Pi
 
 | Fecha | Encargo | Empleado | Dónde quedó |
 |---|---|---|---|
+| 2026-12-01 | Estrategia creativa de redes (LinkedIn + Instagram) v3: líneas Evidencia, Universo Pictoniko, En construcción, Conversemos; parrilla, copy y lineamientos. Va de Paola (2 dic 23:14, desde 3D) | Jefe + paola + revisor | `entregables/2026-12-01-estrategia-creativa-redes.md` |
 | 2026-12-02 | Reel en After Effects (38 s) para cliente de ropa deportiva, tendencia «try-on» (desde 3D). v1 aprobada por Paola (va 2 dic 20:35) | Jefe + estudio-diseno | Carpeta del cliente en el computador de Paola (no va al repo). Quedan por confirmar el nombre del set rotulado y la música |
 | 2026-11-30 | Montar la oficina | Jefe | Esta carpeta |

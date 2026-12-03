@@ -579,9 +579,9 @@ Para dejarlos en `PICTONIKO/MANUAL/ASSETS O RECURSOS`. Responsable: `estudio-dis
 | 2 | Sello con isotipo V2 | ✅ Mismo anillo | Igual que el 1 |
 | 3 | Logotipo con descriptor | ✅ «PICTONIKO CONSULTORÍA DE MARCA» en blanco, negro, diagonal y con halo coral | Nada |
 | 4 | Portada del brandbook | ✅ «PICTONIKO BRAND TRANSFORMATION · BRANDBOOK 2027» | Nada |
-| 5 | Logotipo en relieve sobre concreto (Portada 1) | ❌ Sigue diciendo «PICTONIKO DESIGN STUDIO» | Cambiar el descriptor |
-| 6 | Firma de portadas | ❌ Sigue «FLOW WITH THE DESIGN» en la guía | Cambiar por «Imposibles de ignorar, exactas de medir.» |
-| 7 | Exportar a la carpeta de recursos | ❌ Los archivos de `ASSETS O RECURSOS` (PNG y SVG) son del 30 nov y dicen «Design Studio» | Exportar los nuevos (SVG + PNG) y reemplazar |
+| 5 | Logotipo en relieve sobre concreto (Portada 1) | ✅ Actualizado en `ASSETS O RECURSOS` (2 dic) | Nada |
+| 6 | Firma de portadas | ✅ Se usa «Imposibles de ignorar, exactas de medir.» en las piezas | Revisar que la guía .ai también la tenga |
+| 7 | Exportar a la carpeta de recursos | ✅ Paola confirmó que `ASSETS O RECURSOS` ya tiene los recursos nuevos (PNG/JPG y SVG, 2 dic) | Nada |
 | 8 | Brandbook: sección de redes | Pendiente | Agregar las familias visuales y medidas de la sección 8 cuando se validen |
 
 Detalle menor: el pie de la guía dice «GUIDELINDE»; si es «Guideline», conviene corregirlo antes de compartirla.
@@ -649,6 +649,14 @@ Detalle menor: el pie de la guía dice «GUIDELINDE»; si es «Guideline», conv
 - Gravedad aparece de vez en cuando en los textos; la idea también se dice como «atraer».
 - Recursos ajustados revisados en el archivo de Illustrator (sección 15, bloque A).
 
-## Siguiente paso
+**«Va» de Paola (2 dic, 23:14, desde la vista 3D).** La estrategia queda aprobada en lo creativo. Los recursos de `ASSETS O RECURSOS` ya están actualizados.
 
-Terminar los 3 recursos que faltan (bloque A: 5, 6 y 7). Luego `estudio-diseno` arranca con la fila «Quiénes somos». Cuando estén, Paola valida lo visual y el texto pasa a Pic.
+## Siguiente paso: producción
+
+Paola pidió cuatro entregables, en este orden (carpeta `PICTONIKO/REDES/2026-12/`):
+1. Press general de la estrategia (PowerPoint, 15 láminas, para el equipo interno).
+2. Press de la parrilla de diciembre (PowerPoint, una lámina por contenido, sin Excel aparte).
+3. Un solo archivo de Illustrator con todas las piezas de diciembre (una capa por contenido, textos vivos) + JPG para Instagram y PDF para LinkedIn.
+4. Proyecto de After Effects con los reels armados, sin exportar.
+Además: kit de plantillas (.ai aparte), maqueta del feed y motion de las 3 piezas «Quiénes somos».
+Antes de publicar cada pieza: «va» de Paola a lo visual y de Pic al texto (contenido propio).
