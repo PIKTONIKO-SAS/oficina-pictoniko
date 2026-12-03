@@ -7,6 +7,7 @@ Cada fila lleva **Pidió** (quién lo encargó) y **Responsable del «va»** (Pi
 
 | Fecha | Encargo | Pidió | Responsable del «va» | Empleado | Entregable |
 |---|---|---|---|---|---|
+| 2026-12-02 | Producción de redes de diciembre: press de estrategia (15 láminas), press de parrilla (23), Illustrator con 18 piezas + JPG/PDF, kit de plantillas, maqueta del feed, After Effects de reels sin exportar. Pasó revisor con cambios aplicados | Paola | Paola (visual) + Pic (texto, contenido propio) | Jefe + estudio-diseno + revisor | `entregables/2026-12-02-produccion-redes-diciembre.md` · archivos en OneDrive `PICTONIKO/REDES/2026-12/`. LinkedIn 4 y 6 siguen bloqueados |
 | 2026-12-01 | Plan de prospección y base de correos con Clay / Composio | Pic | Pic | Jefe + comercial-inteligencia | `entregables/2026-12-01-prospeccion-email.md` |
 | 2026-12-02 | Consultoría de entrada paga y abonable («Lectura de rumbo»): veredicto, escalera, oferta, abono, precio | Pic | Pic | elkin + revisor + juan-fernando | `privado/entregables/2026-12-02-consultoria-de-entrada.md` (lleva precios: no se sube). Decidido: sesión gratuita y Lectura conviven. Falta: cifra final y vigencia del abono |
 | 2026-12-02 | Banco de correos de prospección (28 plantillas: marcas por disparador y sector, agencias white label, secuencias) | Pic | Pic | redactor + revisor + juan-fernando | `entregables/2026-12-02-banco-correos-prospeccion.md` |
@@ -17,7 +18,6 @@ Cada fila lleva **Pidió** (quién lo encargó) y **Responsable del «va»** (Pi
 
 | Fecha | Encargo | Empleado | Nota |
 |---|---|---|---|
-| 2026-12-02 | Producción de redes de diciembre: press de estrategia, press de parrilla, Illustrator con todas las piezas + exportes, After Effects de reels, kit de plantillas, maqueta del feed (Pidió: Paola · va: Paola + Pic en el texto) | Jefe + estudio-diseno | Archivos en OneDrive `PICTONIKO/REDES/2026-12/` (no van al repo) |
 
 ## En cola
 
