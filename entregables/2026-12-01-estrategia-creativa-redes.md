@@ -97,7 +97,7 @@ En el espacio, lo que tiene gravedad atrae y ordena todo lo que gira a su alrede
 
 **Uso del lenguaje de universo:** en Instagram, más presente (títulos de serie, cierres). En LinkedIn, con medida: en el nombre de la serie y, como mucho, en una frase de cierre; el resto del texto va sobrio.
 
-**Metodología de trabajo (no es concepto):** primero observamos y entendemos, con criterio y experiencia; después decidimos. Ordena cómo producimos (sección 1) y puede aparecer en piezas de Taller abierto, pero no es la idea de comunicación.
+**Metodología de trabajo (no es concepto):** primero observamos y entendemos, con criterio y experiencia; después decidimos. Ordena cómo producimos (sección 1) y puede aparecer en piezas de En construcción, pero no es la idea de comunicación.
 
 ---
 
@@ -105,8 +105,8 @@ En el espacio, lo que tiene gravedad atrae y ordena todo lo que gira a su alrede
 
 Cruzadas con los dos territorios: **Estudio · marca elegida** y **Laboratorio · marca encontrada**.
 
-### 01 · Evidencia · «Sin humo»
-- **Por qué el nombre:** ya es una frase nuestra. Dice «esto es prueba, no promesa». *Otras opciones: «Hecho y medido», «A la vista».*
+### 01 · Evidencia
+- **Nombre:** se queda «Evidencia», claro y directo (decisión de Paola, 3 dic).
 - **Para qué:** responder al «no veo resultados» con prueba.
 - **Señal a ganar:** guardados.
 - **Dos lenguajes** (v1): resultado medible (SEO, cifras) y resultado creativo (la calidad de la pieza es la prueba).
@@ -126,8 +126,8 @@ Cruzadas con los dos territorios: **Estudio · marca elegida** y **Laboratorio �
 - **Vocera:** Paola, la mente detrás del criterio de la marca. El criterio de búsqueda e IA lo aporta Juan Fernando y Paola lo integra.
 - **Peso en el mes:** 35 %.
 
-### 03 · Proceso · «Taller abierto»
-- **Por qué el nombre:** se entiende solo: abrimos la puerta del taller y mostramos cómo se hace. *Otras opciones: «Mesa de trabajo», «En construcción».*
+### 03 · Proceso · «En construcción»
+- **Por qué el nombre:** muestra el trabajo mientras se hace, y conecta con la metáfora de la marca que se construye ladrillo por ladrillo.
 - **Para qué:** bajar la barrera de confianza mostrando el método.
 - **Señal a ganar:** tiempo de reproducción.
 - **Qué publicamos:** pantalla grabada de cómo analizamos una marca o un sitio, fragmento de videollamada decidiendo algo, el antes de una pieza, preguntas útiles que cualquiera puede probar.
@@ -136,8 +136,8 @@ Cruzadas con los dos territorios: **Estudio · marca elegida** y **Laboratorio �
 - **Voceros:** Pic (proceso y negocio), rostro rotativo del equipo.
 - **Peso en el mes:** 25 %.
 
-### 04 · Puerta · «Puerta abierta»
-- **Por qué el nombre:** invita sin vender; es la entrada a la sesión gratuita. *Otras opciones: «Primera conversación», «Conversemos».*
+### 04 · Puerta · «Conversemos»
+- **Por qué el nombre:** invita sin vender; es la entrada a la sesión gratuita.
 - **Para qué:** convertir. Un solo llamado: la sesión gratuita (de 20 a 30 minutos, según la web).
 - **Qué publicamos:** qué te llevas de la sesión (lectura inicial + ruta recomendada), con quién hablas (un estratega senior, no un comercial), para quién es.
 - **Regla:** nunca es la primera pieza que ve alguien nuevo. Primero nos presentamos.
@@ -552,7 +552,7 @@ No se copia el texto de la página. Cada vocero cuenta **su** parte en primera p
 7. **Voceros:** Paola es la vocera y la mente del criterio de marca; Juan Fernando le aporta el criterio de SEO. Elkin también publica.
 8. **Post viejo:** se borra antes del 9 (se guarda copia en `privado/`).
 9. **Lanzamiento:** 9 de diciembre.
-10. **Nombres de las líneas (3 dic):** aprobados «Sin humo» (Evidencia), «Universo Pictoniko» (Criterio), «Taller abierto» (Proceso) y «Puerta abierta» (sesión gratuita).
+10. **Nombres de las líneas (3 dic):** aprobados (con corrección de Paola) «Evidencia», «Universo Pictoniko» (Criterio), «En construcción» (Proceso) y «Conversemos» (sesión gratuita).
 
 ### Pendientes
 
@@ -645,7 +645,7 @@ Detalle menor: el pie de la guía dice «GUIDELINDE»; si es «Guideline», conv
 **3 dic · ajustes de Paola**
 - «Marcas con gravedad» es el concepto de fondo, pero no renombra nada. La frase de marca queda igual.
 - Metodología: observar y entender con criterio y experiencia, después decidir («leer» se queda corto). Falta desarrollarla.
-- Líneas con nombres propios que varían: «Sin humo» (Evidencia), «Universo Pictoniko» (Criterio), «Taller abierto» (Proceso), «Puerta abierta» (sesión gratuita).
+- Líneas: «Evidencia», «Universo Pictoniko» (Criterio), «En construcción» (Proceso), «Conversemos» (sesión gratuita).
 - Gravedad aparece de vez en cuando en los textos; la idea también se dice como «atraer».
 - Recursos ajustados revisados en el archivo de Illustrator (sección 15, bloque A).
 
