@@ -17,12 +17,12 @@ Cada fila lleva **Pidió** (quién lo encargó) y **Responsable del «va»** (Pi
 
 | Fecha | Encargo | Empleado | Nota |
 |---|---|---|---|
+| 2026-12-03 | (desde 3D) Leads cualificados de decisores (CEO, CMO, Head of Growth, CGO, VP y directores de marketing), industrias y agencias, correos verificados. Pidió: Juan Fernando. Va de Pic para arrancar (3 dic) | comercial-inteligencia + Jefe (Clay) | Base en `privado/prospectos/` (no se sube). Para el 4 dic |
 
 ## En cola
 
 | Fecha | Encargo | Para quién |
 |---|---|---|
-| 2026-12-03 | (desde 3D) Leads cualificados de decisores (CEO, CMO, Head of Growth, CGO, VP y directores de marketing), segmentados por industrias y agencias, con correos verificados. Pidió: Juan Fernando · Responsable del va: Pic · Para el 4 dic | comercial-inteligencia + Jefe (Clay) |
 | 2026-11-30 | Probar cada empleado con un encargo chico | Todos |
 | 2026-11-30 | Completar los `[pendiente]` de `marca.md` (precios, colores, voz) | Pic + jefe |
 
