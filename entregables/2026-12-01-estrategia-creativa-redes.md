@@ -19,21 +19,23 @@ Notas que leí: [[marca]] · [[web-pictoniko]] · `voice.md` · presentación v1
 
 ## 1. Metodología: cómo se construyó (y cómo se repite cada mes)
 
-Usamos nuestra propia frase como método: **primero leemos, después decidimos.** Cinco pasos, siempre en este orden.
+Metodología de trabajo: **primero observamos y entendemos, con criterio y experiencia; después decidimos.** Cinco pasos, siempre en este orden.
+
+> Es una versión simple. [pendiente: desarrollar la metodología completa con Paola]
 
 | Paso | Qué se hace | Quién | Sale |
 |---|---|---|---|
-| **1. Leer** | Inventario de lo que existe: versiones previas, voz, assets, cuentas, cifras publicables | Jefe de oficina + `investigador` | Diagnóstico (sección 2) |
-| **2. Cruzar** | Poner las versiones lado a lado, tema por tema, y quedarnos con lo mejor de cada una | `paola` + `estudio-estratega` | Tabla de decisiones (sección 3) |
+| **1. Observar** | Inventario de lo que existe: versiones previas, voz, assets, cuentas, cifras publicables | Jefe de oficina + `investigador` | Diagnóstico (sección 2) |
+| **2. Entender** | Poner las versiones lado a lado, tema por tema, entender qué funciona y por qué, y quedarnos con lo mejor de cada una | `paola` + `estudio-estratega` | Tabla de decisiones (sección 3) |
 | **3. Decidir** | Concepto, líneas de contenido, rol de cada canal, objetivos del mes | `paola` (dirección) | Secciones 4 a 7 |
 | **4. Expresar** | Lineamientos gráficos, parrilla, copy por pieza | `estudio-diseno` + `redactor` | Secciones 8 a 11 |
-| **5. Medir** | Leer guardados, envíos, comentarios y sesiones agendadas; ajustar el mes siguiente | `lab-medicion` | Cierre del mes (último viernes) |
+| **5. Medir** | Revisar guardados, envíos, comentarios y sesiones agendadas; ajustar el mes siguiente | `lab-medicion` | Cierre del mes (último viernes) |
 
 Cada pieza pasa por: borrador → `revisor` → «va» de Paola (lo visual y lo creativo) → «va» de Pic (contenido propio) → `community` lo programa en Buffer.
 
 ---
 
-## 2. Leer: lo que ya tenemos
+## 2. Observar: lo que ya tenemos
 
 | Material | Qué aporta | Estado |
 |---|---|---|
@@ -44,7 +46,7 @@ Cada pieza pasa por: borrador → `revisor` → «va» de Paola (lo visual y lo 
 | **Web** | Ruta de trabajo, sesión gratuita, **resultados anónimos que se pueden citar tal cual** | Fuente de verdad |
 | **Cuentas** | Página de LinkedIn creada y conectada a Buffer (gratis, 3 canales). Instagram @pictonikostudio | Falta portada de LinkedIn y nombre/bio de Instagram |
 
-**Lo que dice esta lectura:**
+**Lo que entendimos:**
 1. Las dos versiones no se contradicen en lo esencial. Usan los mismos tres pilares (Evidencia, Criterio, Proceso), que además son los pilares del blog de la web.
 2. La v1 es fuerte en el **por qué** (algoritmos, señales, roles). La v2 es fuerte en el **qué y cómo suena** (voz, ganchos, piezas concretas).
 3. A ninguna le falta tanto como el **sistema visual aplicado a redes**. Ahí entran los moodboards.
@@ -81,24 +83,21 @@ Cada pieza pasa por: borrador → `revisor` → «va» de Paola (lo visual y lo 
 
 **Concepto de marca:** el universo. Es la analogía que ya vive en la imagen y en la web («marcas del tamaño del universo», órbitas, gravedad).
 
-**Concepto de comunicación para redes (propuesta): «Marcas con gravedad».**
+**Concepto de comunicación para redes: «Marcas con gravedad».**
 En el espacio, lo que tiene gravedad atrae y ordena todo lo que gira a su alrededor. Una marca con gravedad hace lo mismo: **la eligen** (atrae) y **la encuentran** (Google, la IA y los clientes giran hacia ella).
-- Conecta con la frase de marca: la gravedad es **imposible de ignorar** y es **exacta de medir**.
+- Acompaña a la frase de marca sin cambiarla. La frase sigue siendo **«Imposibles de ignorar, exactas de medir»** y la promesa, **«Construimos marcas que se eligen y que se encuentran»**.
 - Es comercial: se entiende sin explicar el universo y le habla al problema del cliente. Pregunta de fondo: «¿Tu marca atrae, o gira alrededor de otra?».
 - No depende de la estética espacial: se puede contar con imágenes reales (personas que se acercan, objetos que se alinean, una mesa de trabajo) y con la tipografía como protagonista.
 
-| Línea | Cómo la cuenta el concepto |
-|---|---|
-| Evidencia | **Prueba de gravedad:** resultados que muestran que una marca empezó a atraer |
-| Criterio | **Universo Pictoniko:** lo que pensamos sobre cómo se gana gravedad |
-| Proceso | **Cómo se construye la gravedad:** el trabajo real, pieza por pieza |
-| Puerta | **Mide tu gravedad:** una primera lectura de tu marca en la sesión gratuita |
+**Cómo se usa (decisión de Paola, 3 dic):** el concepto es la idea de fondo, no una palabra que se repite. No renombra nada de lo que ya existe: ni la frase de marca, ni la metodología, ni las líneas de contenido.
+- «Gravedad» aparece **de vez en cuando** en los textos y con el tiempo se vuelve algo que mencionamos con más frecuencia. Como guía: no más de 1 de cada 3 piezas.
+- La idea también se dice sin la palabra: **atraer, que te busquen, que todo gire hacia tu marca, que no puedan ignorarte**.
 
 *Otros caminos posibles, para comparar:* «Imposibles de ignorar» (la frase de marca como concepto) y «Cambio de órbita» (sirve sobre todo para Brand Transformation; queda corto para Search Authority).
 
 **Uso del lenguaje de universo:** en Instagram, más presente (títulos de serie, cierres). En LinkedIn, con medida: en el nombre de la serie y, como mucho, en una frase de cierre; el resto del texto va sobrio.
 
-**Metodología de trabajo (no es concepto):** «Primero leemos, después decidimos». Ordena cómo producimos (sección 1) y puede aparecer en piezas de Proceso, pero no es la idea de comunicación.
+**Metodología de trabajo (no es concepto):** primero observamos y entendemos, con criterio y experiencia; después decidimos. Ordena cómo producimos (sección 1) y puede aparecer en piezas de Taller abierto, pero no es la idea de comunicación.
 
 ---
 
@@ -106,12 +105,13 @@ En el espacio, lo que tiene gravedad atrae y ordena todo lo que gira a su alrede
 
 Cruzadas con los dos territorios: **Estudio · marca elegida** y **Laboratorio · marca encontrada**.
 
-### 01 · Evidencia · «Prueba de gravedad»
+### 01 · Evidencia · «Sin humo»
+- **Por qué el nombre:** ya es una frase nuestra. Dice «esto es prueba, no promesa». *Otras opciones: «Hecho y medido», «A la vista».*
 - **Para qué:** responder al «no veo resultados» con prueba.
 - **Señal a ganar:** guardados.
 - **Dos lenguajes** (v1): resultado medible (SEO, cifras) y resultado creativo (la calidad de la pieza es la prueba).
-- **Regla:** cada pieza cierra con una lectura nuestra, para no sonar a caso genérico.
-- **Qué publicamos:** resultados anónimos de la web, casos con sello «PCTNK / Caso 00X», método de un proyecto white label sin marcas, lectura rápida de una categoría.
+- **Regla:** cada pieza cierra con nuestra mirada, para no sonar a caso genérico.
+- **Qué publicamos:** resultados anónimos de la web, casos con sello «PCTNK / Caso 00X», método de un proyecto white label sin marcas, mirada rápida a una categoría.
 - **Instagram:** carrusel con sello de caso. **LinkedIn:** documento/carrusel técnico o post con cifra.
 - **Voceros:** Juan Fernando (evidencia técnica), Paola (evidencia creativa), Elkin (evidencia de negocio).
 - **Peso en el mes:** 30 %.
@@ -119,23 +119,25 @@ Cruzadas con los dos territorios: **Estudio · marca elegida** y **Laboratorio �
 ### 02 · Criterio · «Universo Pictoniko»
 - **Para qué:** autoridad. Que nos reenvíen.
 - **Señal a ganar:** envíos por DM / tiempo de lectura en LinkedIn.
-- **Nombre de la serie:** **«Universo Pictoniko»** (reemplaza a «Pictoniko cree», que no tenía fuerza). Otras opciones si se quiere comparar: «Ley de gravedad» o «Pensamiento en órbita». Cuerpo del texto en «nosotros».
+- **Nombre de la serie:** **«Universo Pictoniko»** (reemplaza a «Pictoniko cree», que no tenía fuerza). Otra opción si se quiere comparar: «Pensamiento en órbita». Cuerpo del texto en «nosotros».
 - **Qué publicamos:** las 5 posturas de la voz, frases reales de clientes respondidas con empatía, «lo que no hacemos», reacción a un debate del sector.
 - **Límite:** cuestiona ideas, nunca personas ni agencias con nombre.
 - **Instagram:** frame tipográfico, la frase es la pieza. **LinkedIn:** texto largo con primera línea fuerte.
 - **Vocera:** Paola, la mente detrás del criterio de la marca. El criterio de búsqueda e IA lo aporta Juan Fernando y Paola lo integra.
 - **Peso en el mes:** 35 %.
 
-### 03 · Proceso · «Cómo se construye la gravedad»
+### 03 · Proceso · «Taller abierto»
+- **Por qué el nombre:** se entiende solo: abrimos la puerta del taller y mostramos cómo se hace. *Otras opciones: «Mesa de trabajo», «En construcción».*
 - **Para qué:** bajar la barrera de confianza mostrando el método.
 - **Señal a ganar:** tiempo de reproducción.
-- **Qué publicamos:** pantalla grabada de cómo leemos una marca o un sitio, fragmento de videollamada decidiendo algo, el antes de una pieza, preguntas útiles que cualquiera puede probar.
+- **Qué publicamos:** pantalla grabada de cómo analizamos una marca o un sitio, fragmento de videollamada decidiendo algo, el antes de una pieza, preguntas útiles que cualquiera puede probar.
 - **Regla (v1):** reel crudo, sin postproducción pesada. Pulirlo le quita la verdad.
 - **Instagram:** reel crudo + historias. **LinkedIn:** video corto o post de «cómo lo hacemos».
 - **Voceros:** Pic (proceso y negocio), rostro rotativo del equipo.
 - **Peso en el mes:** 25 %.
 
-### 04 · Puerta · «Mide tu gravedad»
+### 04 · Puerta · «Puerta abierta»
+- **Por qué el nombre:** invita sin vender; es la entrada a la sesión gratuita. *Otras opciones: «Primera conversación», «Conversemos».*
 - **Para qué:** convertir. Un solo llamado: la sesión gratuita (de 20 a 30 minutos, según la web).
 - **Qué publicamos:** qué te llevas de la sesión (lectura inicial + ruta recomendada), con quién hablas (un estratega senior, no un comercial), para quién es.
 - **Regla:** nunca es la primera pieza que ve alguien nuevo. Primero nos presentamos.
@@ -161,7 +163,7 @@ Cruzadas con los dos territorios: **Estudio · marca elegida** y **Laboratorio �
 | Vocero | Línea principal | Línea secundaria |
 |---|---|---|
 | Paola | Criterio de marca (vocera de «Universo Pictoniko») | Evidencia creativa |
-| Juan Fernando | Evidencia técnica (búsqueda e IA) | Le pasa a Paola el criterio de SEO para la serie; publica su lectura experta |
+| Juan Fernando | Evidencia técnica (búsqueda e IA) | Le pasa a Paola el criterio de SEO para la serie; publica su mirada experta |
 | Pic (Nicolás) | Proceso | Historias de venta |
 | Elkin | Evidencia de negocio: por qué una empresa decide transformar su marca, especialización, crecimiento | Criterio de estrategia y rumbo |
 
@@ -218,7 +220,7 @@ Sin cifras inventadas: diciembre fija la **línea base** y enero y febrero se mi
 | Familia | Línea | Cómo se ve | Fondo |
 |---|---|---|---|
 | **A · Frame** | Criterio | Marca de serie «UNIVERSO PICTONIKO» arriba, frase en Sora ExtraBold enorme, una palabra en coral | Grafito liso o concreto |
-| **B · Caso** | Evidencia | Portada: «PCTNK / CASO 00X» + titular + cifra grande en coral. Interior: láminas numeradas 01, 02, 03, cierre con «Nuestra lectura». Sello | Gris claro, tipografía grafito (la única familia clara) |
+| **B · Caso** | Evidencia | Portada: «PCTNK / CASO 00X» + titular + cifra grande en coral. Interior: láminas numeradas 01, 02, 03, cierre con «Nuestra mirada». Sello | Gris claro, tipografía grafito (la única familia clara) |
 | **C · Crudo** | Proceso | Foto o video real. Capa mínima: titular corto en Sora blanco y etiqueta «PROCESO» | El material real |
 | **D · Portada de capítulo** | Puerta, servicios y lanzamientos | Titular gigante en blanco, una cifra o palabra en coral, logotipo | Grafito o concreto |
 
@@ -278,7 +280,7 @@ Todo lo que hoy dice «Design Studio» se rediseña (lista en la sección 15).
 | **Mié 16** | 8:00 | LinkedIn página | Proceso · Laboratorio | LinkedIn 5 · «3 preguntas para saber si la IA nombra tu marca» | |
 | **Mié 16** | 18:30 | Instagram | Lanzamiento | Instagram 5 | |
 | **Jue 17** | 8:00 | LinkedIn página | Evidencia · Estudio | LinkedIn 4 · «Un lanzamiento que no parecía un lanzamiento» (solo si pasa white label; si no, se cambia por «La pauta trae leads. No trae autoridad») | |
-| Jue 17 | 18:30 | Instagram | Proceso · Crudo · reel (sin mostrar en la cuadrícula) | Instagram 10 · «Así leemos una marca» | Rostro rotativo |
+| Jue 17 | 18:30 | Instagram | Proceso · Crudo · reel (sin mostrar en la cuadrícula) | Instagram 10 · «Así analizamos una marca» | Rostro rotativo |
 | Jue 17 | 12:30 | LinkedIn perfil | Proceso | Versión personal de LinkedIn 5 | Pic |
 | **Vie 18** | 18:30 | Instagram | Lanzamiento | Instagram 4 | |
 | **Lun 21** | 18:30 | Instagram | Lanzamiento · fila «Cómo trabajamos» | Instagram 9 · Sesión | |
@@ -367,7 +369,7 @@ Portada: «TU EQUIPO DETRÁS DE ESCENA». Interior: On-Demand, Capacity Partner,
 Pie: Para agencias que necesitan más manos sin perder el control del cliente. No te damos más freelancers. Te quitamos coordinación.
 
 **Instagram 7 · Carrusel (grafito) · Método**
-Portada: «PRIMERO LEEMOS. DESPUÉS DECIDIMOS.» Interior: 01 Diagnóstico · 02 Ruta recomendada · 03 Ejecución por fases · 04 Medición y gobierno.
+Portada: «PRIMERO ENTENDEMOS. DESPUÉS DECIDIMOS.» Interior: 01 Diagnóstico · 02 Ruta recomendada · 03 Ejecución por fases · 04 Medición y gobierno.
 Pie: Ninguna propuesta antes de un diagnóstico. Así evitamos adivinar con tu presupuesto.
 
 **Instagram 8 · Frame (concreto) · Universo Pictoniko**
@@ -375,14 +377,14 @@ Imagen: marca de serie «UNIVERSO PICTONIKO». Tres láminas: «Criterio antes q
 Pie: Tres cosas que no negociamos. Tampoco con nuestra propia marca.
 
 **Instagram 9 · Portada de capítulo (grafito) · Puerta**
-Imagen: «¿Cuánta gravedad tiene tu marca?» / en coral: «Mídela en una sesión gratuita.»
+Imagen: «¿Tu marca atrae, o gira alrededor de otra?» / en coral: «Descúbrelo en una sesión gratuita.»
 Pie: Una sesión gratuita con un estratega senior, no con un comercial. Sales con una lectura inicial y una ruta recomendada. Enlace en la bio.
 
 ### 11.2 Instagram · piezas del mes
 
-**Instagram 10 · Reel crudo · «Así leemos una marca»** (jue 17, sin mostrar en la cuadrícula)
+**Instagram 10 · Reel crudo · «Así analizamos una marca»** (jue 17, sin mostrar en la cuadrícula)
 Pantalla grabada + voz en off de quien la lee, 30 a 45 s. Texto en pantalla: «Lo primero que miramos de una marca (y no es el logo)».
-Guion base: «Antes de tocar un color, leemos tres cosas: qué dice la marca, qué entiende la gente y qué busca en Google. Si esas tres no coinciden, ahí está el trabajo.»
+Guion base: «Antes de tocar un color, miramos tres cosas: qué dice la marca, qué entiende la gente y qué busca en Google. Si esas tres no coinciden, ahí está el trabajo.»
 Pie: Tres preguntas antes de diseñar nada. ¿Tu marca pasaría la prueba?
 
 **Instagram 11 · Frame · «Un logo sin concepto»** (enero)
@@ -391,7 +393,7 @@ Láminas 2 a 5: concepto · referentes · pilares · color y tipografía. Cierre
 Pie: La prisa es real. Estas son las cuatro decisiones que hacen que un logo dure.
 
 **Instagram 12 · Caso · «PCTNK / Caso 001»** (enero, lejos de LinkedIn 4)
-Evidencia creativa de un lanzamiento hecho en white label. **Sin marcas, sin producto reconocible, sin ciudad, sin piezas finales:** solo bocetos o un esquema del recorrido. Se cuenta el método: la idea, el recorrido, la emoción buscada. Cierre «Nuestra lectura»: «Un lanzamiento funciona cuando la gente lo vive.»
+Evidencia creativa de un lanzamiento hecho en white label. **Sin marcas, sin producto reconocible, sin ciudad, sin piezas finales:** solo bocetos o un esquema del recorrido. Se cuenta el método: la idea, el recorrido, la emoción buscada. Cierre «Nuestra mirada»: «Un lanzamiento funciona cuando la gente lo vive.»
 Pie: No podemos decir de quién fue. Sí podemos contar cómo lo pensamos.
 > Sin permiso escrito de la agencia, no sale. Requiere `revisor` y «va» de Pic.
 
@@ -403,7 +405,7 @@ Pie: No podemos decir de quién fue. Sí podemos contar cómo lo pensamos.
 > Fuimos agencia 360. Hacíamos campañas, redes, eventos, diseño, web. Todo.
 > Y justo por eso no teníamos un producto claro.
 >
-> Así que nos sentamos a leernos. Como hacemos con un cliente.
+> Así que nos sentamos a mirarnos con lupa. Como hacemos con un cliente.
 > La conclusión fue simple: somos mejores en dos frentes.
 >
 > Que una marca se elija. Eso es el Estudio: diagnóstico, estrategia, expresión y sistema.
@@ -479,7 +481,7 @@ Carrusel (familia B): 01 Fusión o adquisición · 02 Spinoff o nuevo producto �
 > Casi siempre falta lo mismo: nadie hizo un diagnóstico antes de producir.
 > Sin diagnóstico, cada pieza es una apuesta.
 >
-> Por eso no hacemos propuestas sin leer primero.
+> Por eso no hacemos propuestas sin entender primero.
 >
 > ¿Qué fue lo que más te frustró de trabajar con una agencia?
 
@@ -542,7 +544,7 @@ No se copia el texto de la página. Cada vocero cuenta **su** parte en primera p
 ### Tomadas por Paola (2 dic)
 
 1. **Textos de marca:** todo lo que dice «Design Studio» pasa a «Consultoría de marca». «Flow with the design» se cambia por «Imposibles de ignorar, exactas de medir.» y se suma «Brand Transformation & Search Authority» como descriptor.
-2. **Concepto:** el concepto de marca es el universo. «Primero leemos» queda como metodología, no como concepto.
+2. **Concepto:** el concepto de marca es el universo. La metodología no es concepto.
 3. **Serie de Criterio:** se llama «Universo Pictoniko». El sello circular firma solo los casos.
 4. **Estética:** se valida cuando esté diseñada.
 5. **Contenidos:** aprobados en general.
@@ -553,8 +555,9 @@ No se copia el texto de la página. Cada vocero cuenta **su** parte en primera p
 
 ### Pendientes
 
-1. **Concepto de comunicación:** ¿«Marcas con gravedad», o uno de los otros dos caminos? (sección 4)
-2. **Nombre de la serie:** confirmar «Universo Pictoniko» o elegir «Ley de gravedad» / «Pensamiento en órbita».
+1. **Nombres de las líneas:** confirmar «Sin humo», «Universo Pictoniko», «Taller abierto» y «Puerta abierta», o elegir entre las otras opciones (sección 5).
+1b. **Metodología:** desarrollarla mejor (hoy: observar, entender, decidir).
+2. **Recursos de marca:** terminar los que faltan en el archivo de Illustrator (sección 15, bloque A).
 3. **Post «Las agencias no me funcionan» (LinkedIn 6):** falta que Pic o Juan Fernando cuenten la conversación real de venta, en 3 líneas y sin nombres. Sin eso, ese post no sale.
 4. **Caso del lanzamiento hecho para otra agencia (LinkedIn 4 e Instagram 12):** ¿hay permiso escrito de esa agencia? Sin él, LinkedIn 4 solo sale si el revisor confirma que no se reconoce, e Instagram 12 no sale.
 5. **Borrar el post viejo:** «va» de Pic y alguien con acceso a ese perfil.
@@ -568,16 +571,20 @@ No se copia el texto de la página. Cada vocero cuenta **su** parte en primera p
 
 Para dejarlos en `PICTONIKO/MANUAL/ASSETS O RECURSOS`. Responsable: `estudio-diseno`, con dirección de Paola.
 
-### A. Recursos de marca que hay que cambiar (dicen «Design Studio»)
+### A. Recursos de marca (revisado el 3 dic en `BASIC GUIDELINDE SEPT 2026.ai`)
 
-| # | Arte | Qué cambia | Formatos |
+| # | Arte | Estado en el .ai | Qué falta |
 |---|---|---|---|
-| 1 | Sello circular | Anillo: «PICTONIKO CONSULTORÍA DE MARCA» | SVG + PNG, blanco y negro |
-| 2 | Isotipo V2 con anillo | Mismo cambio de texto | SVG + PNG |
-| 3 | Logotipo con descriptor | «CONSULTORÍA DE MARCA» bajo el logotipo | SVG + PNG, blanco, negro y diagonal |
-| 4 | Portada 1 (logotipo en relieve sobre concreto) | Descriptor nuevo | PNG 16:9 y 4:5 |
-| 5 | Firma de portadas | «Flow with the design» pasa a «Imposibles de ignorar, exactas de medir.» | SVG |
-| 6 | Brandbook (BASIC GUIDELINE) | Portada y textos con el descriptor nuevo; agregar la sección de redes | SVG / PDF |
+| 1 | Sello circular (isotipo de dos piezas) | ✅ Anillo «PICTONIKO CONSULTORÍA» | Confirmar si el anillo queda «Consultoría» o «Consultoría de marca» (los logotipos dicen «de marca») |
+| 2 | Sello con isotipo V2 | ✅ Mismo anillo | Igual que el 1 |
+| 3 | Logotipo con descriptor | ✅ «PICTONIKO CONSULTORÍA DE MARCA» en blanco, negro, diagonal y con halo coral | Nada |
+| 4 | Portada del brandbook | ✅ «PICTONIKO BRAND TRANSFORMATION · BRANDBOOK 2027» | Nada |
+| 5 | Logotipo en relieve sobre concreto (Portada 1) | ❌ Sigue diciendo «PICTONIKO DESIGN STUDIO» | Cambiar el descriptor |
+| 6 | Firma de portadas | ❌ Sigue «FLOW WITH THE DESIGN» en la guía | Cambiar por «Imposibles de ignorar, exactas de medir.» |
+| 7 | Exportar a la carpeta de recursos | ❌ Los archivos de `ASSETS O RECURSOS` (PNG y SVG) son del 30 nov y dicen «Design Studio» | Exportar los nuevos (SVG + PNG) y reemplazar |
+| 8 | Brandbook: sección de redes | Pendiente | Agregar las familias visuales y medidas de la sección 8 cuando se validen |
+
+Detalle menor: el pie de la guía dice «GUIDELINDE»; si es «Guideline», conviene corregirlo antes de compartirla.
 
 ### B. Sistema de redes (plantillas nuevas)
 
@@ -586,7 +593,7 @@ Para dejarlos en `PICTONIKO/MANUAL/ASSETS O RECURSOS`. Responsable: `estudio-dis
 | 7 | Marca de serie «Universo Pictoniko» | Identifica toda la serie de Criterio | SVG |
 | 8 | Sello de caso «PCTNK / CASO 00X» | Firma de los casos | SVG |
 | 9 | Plantilla Frame (Criterio) | Frase protagonista, grafito y concreto | 1080 × 1350 |
-| 10 | Plantilla Caso (Evidencia) | Portada, lámina interior numerada, cierre «Nuestra lectura» | 1080 × 1350 |
+| 10 | Plantilla Caso (Evidencia) | Portada, lámina interior numerada, cierre «Nuestra mirada» | 1080 × 1350 |
 | 11 | Plantilla Crudo (Proceso) | Capa mínima sobre foto o video, etiqueta «PROCESO» | 1080 × 1350 y 1080 × 1920 |
 | 12 | Plantilla Portada de capítulo | Servicios, lanzamientos y Puerta | 1080 × 1350 |
 | 13 | Portada de reel | Con grano y movimiento | 1080 × 1920 |
@@ -635,6 +642,13 @@ Para dejarlos en `PICTONIKO/MANUAL/ASSETS O RECURSOS`. Responsable: `estudio-dis
 - Hashtags 2 o 3 de nicho; Elkin publica; Paola vocera del criterio con el aporte de Juan Fernando; se borra el post viejo.
 - Códigos de piezas reemplazados por nombres («Instagram 4», «LinkedIn 2») y lista de artes (sección 15).
 
+**3 dic · ajustes de Paola**
+- «Marcas con gravedad» es el concepto de fondo, pero no renombra nada. La frase de marca queda igual.
+- Metodología: observar y entender con criterio y experiencia, después decidir («leer» se queda corto). Falta desarrollarla.
+- Líneas con nombres propios que varían: «Sin humo» (Evidencia), «Universo Pictoniko» (Criterio), «Taller abierto» (Proceso), «Puerta abierta» (sesión gratuita).
+- Gravedad aparece de vez en cuando en los textos; la idea también se dice como «atraer».
+- Recursos ajustados revisados en el archivo de Illustrator (sección 15, bloque A).
+
 ## Siguiente paso
 
-`estudio-diseno` empieza por los recursos de marca (sección 15, bloque A) y la fila «Quiénes somos». Cuando estén, Paola valida lo visual y el texto pasa a Pic.
+Terminar los 3 recursos que faltan (bloque A: 5, 6 y 7). Luego `estudio-diseno` arranca con la fila «Quiénes somos». Cuando estén, Paola valida lo visual y el texto pasa a Pic.
