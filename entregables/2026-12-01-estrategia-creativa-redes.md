@@ -552,10 +552,10 @@ No se copia el texto de la página. Cada vocero cuenta **su** parte en primera p
 7. **Voceros:** Paola es la vocera y la mente del criterio de marca; Juan Fernando le aporta el criterio de SEO. Elkin también publica.
 8. **Post viejo:** se borra antes del 9 (se guarda copia en `privado/`).
 9. **Lanzamiento:** 9 de diciembre.
+10. **Nombres de las líneas (3 dic):** aprobados «Sin humo» (Evidencia), «Universo Pictoniko» (Criterio), «Taller abierto» (Proceso) y «Puerta abierta» (sesión gratuita).
 
 ### Pendientes
 
-1. **Nombres de las líneas:** confirmar «Sin humo», «Universo Pictoniko», «Taller abierto» y «Puerta abierta», o elegir entre las otras opciones (sección 5).
 1b. **Metodología:** desarrollarla mejor (hoy: observar, entender, decidir).
 2. **Recursos de marca:** terminar los que faltan en el archivo de Illustrator (sección 15, bloque A).
 3. **Post «Las agencias no me funcionan» (LinkedIn 6):** falta que Pic o Juan Fernando cuenten la conversación real de venta, en 3 líneas y sin nombres. Sin eso, ese post no sale.
