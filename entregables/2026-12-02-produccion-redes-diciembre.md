@@ -22,7 +22,7 @@ Paola pidió ser fiel a sus 8 referentes. Los assets quedan como base (Sora, Mon
 | Pieza | Referente | Qué se hizo |
 |---|---|---|
 | IG1 | 1 | Retrato B/N con barrido y grano; titular grande centrado + frase fina coral |
-| IG2 | 8 | Logotipo en relieve + órbita de neón coral |
+| IG2 | 8 | Logotipo en relieve, limpio (sin aro de neón: no se tapa «consultoría de marca») |
 | IG3 | 3 | Persona recortada sobre coral, encima de «MARCAS» gigante |
 | IG4 | 4 | Arquitectura B/N, «MARCA» en contorno, «ELEGIDA.» con banner coral que sale de la letra; interiores desenfocados con números en contorno |
 | IG5 | 5 | Degradé de luz coral, texto limpio en grafito |
@@ -41,6 +41,22 @@ Paola pidió ser fiel a sus 8 referentes. Los assets quedan como base (Sora, Mon
 - **Archivos:** `PICTONIKO-redes-diciembre-2026.ai` es la v2 (scripts `ps-fotos.jsx` y `build2.jsx`). La v1 tipográfica quedó en `versiones/v1-tipografica/`.
 - **Rehechos:** exportes de Instagram y LinkedIn, maqueta del feed y las dos press.
 - **No rehechos:** el kit de plantillas y el After Effects siguen con la línea v1.
+
+## Press de estrategia v2 (3 dic): comentarios de Paola para presentar al equipo
+
+Dos opciones para comparar hoy (en OneDrive `press/`):
+- `PICTONIKO-estrategia-redes-2026-v2.pptx`: 16 láminas. La v1 queda igual (estaba abierta).
+- `PICTONIKO-estrategia-redes-2026-interactiva.html`: la misma historia, animada. Se abre con doble clic en el navegador. Flechas o clic para avanzar, G para el índice, F para pantalla completa. Usa las imágenes de `recursos/`, `export/` y `maqueta/`, así que debe quedarse en esa carpeta.
+
+Qué cambió:
+- Portada: «Estrategia creativa de redes» · Instagram · LinkedIn · Diciembre 2026, con el relieve limpio.
+- Sale la lámina de la conversación interna. Entra «Lo que tuvimos en cuenta» (manual, web, voz, redes hoy, blog, moodboards).
+- «Metodología de trabajo» se mantiene. «De un vistazo» pasa a infografía (voz, líneas, Instagram, LinkedIn, lanzamiento, hashtags, sistema visual, límites).
+- Concepto: de dónde nace la metáfora del espacio + vocabulario (atraer, orbitar, gravedad, órbita, despegar, señal, trayectoria, universo).
+- «4 líneas de contenido» con nombre, peso, de qué se trata, para qué y señal. Las tablas pasan a tarjetas y diagramas.
+- LinkedIn: intro de cómo publicamos; voceros Paola Piccola, Juan Fernando, Nicolás y Elkin.
+- Objetivos en tarjetas por mes con la mezcla de líneas. «Línea base gráfica de PICTONIKO» sin «Impacto sí, ruido no». «DICIEMBRE» en grande. «Proceso creativo de contenido».
+- Se rehicieron el exporte de IG2, la maqueta del feed y la press de la parrilla.
 
 ## Cómo está armado
 
