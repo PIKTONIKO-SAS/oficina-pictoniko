@@ -7,7 +7,6 @@ Cada fila lleva **Pidió** (quién lo encargó) y **Responsable del «va»** (Pi
 
 | Fecha | Encargo | Pidió | Responsable del «va» | Empleado | Entregable |
 |---|---|---|---|---|---|
-| 2026-12-02 | Reel en After Effects (38 s) para cliente de ropa deportiva, tendencia «try-on» (desde 3D). v1 lista | Paola | Paola | Jefe + estudio-diseno | Proyecto y video v1 en la carpeta del cliente, en el computador de Paola (no va al repo). Falta confirmar nombre del set rotulado y la música |
 | 2026-12-01 | Plan de prospección y base de correos con Clay / Composio | Pic | Pic | Jefe + comercial-inteligencia | `entregables/2026-12-01-prospeccion-email.md` |
 | 2026-12-01 | Estrategia creativa de redes (LinkedIn + Instagram), v3 consolidada: líneas, objetivos, parrilla de diciembre, copy, lineamientos gráficos. 2 dic: ajustes de Paola aplicados (concepto universo, «Universo Pictoniko», Consultoría de marca, lista de 30 artes) | Paola | Paola (creativo) + Pic (contenido propio) | Jefe + paola + revisor | `entregables/2026-12-01-estrategia-creativa-redes.md` |
 | 2026-12-02 | Consultoría de entrada paga y abonable («Lectura de rumbo»): veredicto, escalera, oferta, abono, precio | Pic | Pic | elkin + revisor + juan-fernando | `privado/entregables/2026-12-02-consultoria-de-entrada.md` (lleva precios: no se sube). Decidido: sesión gratuita y Lectura conviven. Falta: cifra final y vigencia del abono |
@@ -31,4 +30,5 @@ Cada fila lleva **Pidió** (quién lo encargó) y **Responsable del «va»** (Pi
 
 | Fecha | Encargo | Empleado | Dónde quedó |
 |---|---|---|---|
+| 2026-12-02 | Reel en After Effects (38 s) para cliente de ropa deportiva, tendencia «try-on» (desde 3D). v1 aprobada por Paola (va 2 dic 20:35) | Jefe + estudio-diseno | Carpeta del cliente en el computador de Paola (no va al repo). Quedan por confirmar el nombre del set rotulado y la música |
 | 2026-11-30 | Montar la oficina | Jefe | Esta carpeta |
