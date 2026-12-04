@@ -30,7 +30,7 @@ Cada fila lleva **Pidió** (quién lo encargó) y **Responsable del «va»** (Pi
 
 | Fecha | Encargo | Empleado | Dónde quedó |
 |---|---|---|---|
+| 2026-12-04 | Reel en After Effects (38 s) para cliente de ropa deportiva, tendencia «try-on» (desde 3D). Va de Paola; publicado | Jefe + estudio-diseno | Carpeta del cliente en el computador de Paola (no va al repo) |
 | 2026-12-02 | Banco de correos de prospección (28 plantillas: marcas, agencias white label, secuencias). Va de Pic (3 dic 16:48, desde 3D). Listo para usar; faltan enlace de agenda, dominio de envío y validar línea de baja | redactor + revisor + juan-fernando | `entregables/2026-12-02-banco-correos-prospeccion.md` |
 | 2026-12-01 | Estrategia creativa de redes (LinkedIn + Instagram) v3: líneas Evidencia, Universo Pictoniko, En construcción, Conversemos; parrilla, copy y lineamientos. Va de Paola (2 dic 23:14, desde 3D) | Jefe + paola + revisor | `entregables/2026-12-01-estrategia-creativa-redes.md` |
-| 2026-12-02 | Reel en After Effects (38 s) para cliente de ropa deportiva, tendencia «try-on» (desde 3D). v1 aprobada por Paola (va 2 dic 20:35) | Jefe + estudio-diseno | Carpeta del cliente en el computador de Paola (no va al repo). Quedan por confirmar el nombre del set rotulado y la música |
 | 2026-11-30 | Montar la oficina | Jefe | Esta carpeta |
