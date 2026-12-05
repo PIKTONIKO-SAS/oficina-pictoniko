@@ -17,6 +17,7 @@ Cada fila lleva **Pidió** (quién lo encargó) y **Responsable del «va»** (Pi
 
 | Fecha | Encargo | Empleado | Nota |
 |---|---|---|---|
+| 2026-12-04 | Producción de diciembre para cliente de ropa deportiva: publicaciones en Illustrator, 3 Reels en After Effects (sin render), prompts de IA y presentación con miniaturas. Pidió: Paola · Va: Paola | Jefe + estudio-diseno | Se hace en el computador de Paola (Illustrator y After Effects). Entregables fuera del repo |
 | 2026-12-03 | (desde 3D) Leads cualificados de decisores (CEO, CMO, Head of Growth, CGO, VP y directores de marketing), industrias y agencias, correos verificados. Pidió: Juan Fernando. Va de Pic para arrancar (3 dic) | comercial-inteligencia + Jefe (Clay) | Base en `privado/prospectos/` (no se sube). Para el 4 dic |
 
 ## En cola
